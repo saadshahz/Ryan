@@ -9,9 +9,11 @@ import {
   Dumbbell,
   Expand,
   Flower2,
+  Footprints,
   Gem,
   Info,
   Landmark,
+  Lightbulb,
   LayoutPanelLeft,
   Leaf,
   MapPin,
@@ -27,11 +29,14 @@ import {
 } from "lucide-react";
 import { Arrow, PageFooter, PageHeader, RevealPage } from "./PageChrome";
 import ProjectGallery, { Lightbox } from "./ProjectGallery";
+import SignatureSections from "./SignatureSections";
+import UpcomingSections from "./UpcomingSections";
 import FeaturedProjectsCarousel from "./FeaturedProjectsCarousel";
 import {
   findProject,
   projectEnquiryPath,
   projects as allProjects,
+  retiredProjectSlugs,
   type FeatureIcon,
   type Project,
 } from "./projectData";
@@ -54,6 +59,8 @@ const featureIcons: Record<FeatureIcon, LucideIcon> = {
   entrance: DoorOpen,
   roads: Route,
   security: ShieldCheck,
+  lighting: Lightbulb,
+  walking: Footprints,
 };
 
 const closingImage =
@@ -137,7 +144,6 @@ function FaqAccordion({ project }: { project: Project }) {
                 aria-controls={`${id}-panel`}
                 onClick={() => toggle(index)}
               >
-                <span className="pd-faq-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="pd-faq-question">{faq.question}</span>
                 <span className="pd-faq-icon" aria-hidden="true" />
               </button>
@@ -237,11 +243,18 @@ function NotFound({ slug }: { slug: string }) {
 export default function ProjectDetailPage({ slug }: { slug: string }) {
   const project = findProject(slug);
   const [planOpen, setPlanOpen] = useState(false);
+  const retired = retiredProjectSlugs.includes(slug);
+
+  useEffect(() => {
+    // Obsolete project routes go to the project list instead of a "not found" page.
+    if (retired) window.location.replace("/projects");
+  }, [retired]);
 
   useEffect(() => {
     if (project) document.title = `${project.name} | Ryan Group Projects`;
   }, [project]);
 
+  if (retired) return null;
   if (!project) return <NotFound slug={slug} />;
 
   const [namePrefix, nameAccent] = splitName(project.name);
@@ -249,15 +262,11 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
   const enquiryHref = projectEnquiryPath(project);
   const enquiryLabel = project.enquiryLabel ?? "Enquire About This Project";
 
-  return (
-    <RevealPage>
-      <div className="site project-detail-page">
-        <PageHeader active="Projects" />
-        <main>
+  const heroSection = (
           <section
             id="project-top"
-            className="portfolio-hero pd-hero"
-            style={{ backgroundImage: `url(${project.heroImage})` }}
+            className={`portfolio-hero pd-hero ${project.heroImage ? "" : "pd-hero-plain"}`}
+            style={project.heroImage ? { backgroundImage: `url(${project.heroImage})` } : undefined}
           >
             <div className="portfolio-hero-overlay" />
             <div className="container portfolio-hero-content">
@@ -269,7 +278,7 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                 <strong>{project.name}</strong>
               </div>
               <div className="hero-eyebrow">
-                {project.category.toUpperCase()} <span /> {project.number}
+                {project.category.toUpperCase()}
               </div>
               <h1>
                 {namePrefix && <>{namePrefix} </>}
@@ -311,8 +320,136 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                 </a>
               </div>
             </div>
-            <div className="portfolio-hero-number">{project.number}</div>
           </section>
+  );
+
+  const faqSection = (
+          <section className="section pd-faq">
+            <div className="container pd-faq-grid">
+              <div className="pd-faq-intro">
+                <div className="section-title reveal">
+                  <div className="eyebrow">
+                    <span />
+                    FAQ
+                  </div>
+                  <h2>
+                    Frequently Asked <em>Questions</em>
+                  </h2>
+                </div>
+                <p className="body-copy reveal">Learn more about the project.</p>
+                <a
+                  href={enquiryHref}
+                  className="text-link reveal"
+                >
+                  Ask Our Team <Arrow />
+                </a>
+              </div>
+              <FaqAccordion project={project} />
+            </div>
+          </section>
+  );
+
+  const relatedSection = (
+          <section id="projects" className="section projects-section">
+            <div className="container">
+              <FeaturedProjectsCarousel
+                eyebrow="OUR WORK"
+                initialSlug={suggestedProjects[0]?.slug}
+                projects={suggestedProjects}
+              />
+            </div>
+          </section>
+  );
+
+  const closingSection = (
+          <section
+            className={`portfolio-closing pd-closing ${project.isVerified && !project.heroImage ? "pd-closing-plain" : ""}`}
+            style={
+              project.isVerified
+                ? project.heroImage
+                  ? { backgroundImage: `url(${project.heroImage})` }
+                  : undefined
+                : { backgroundImage: `url(${closingImage})` }
+            }
+          >
+            <div className="portfolio-closing-overlay" />
+            <div className="container portfolio-closing-content reveal">
+              <span className="contact-kicker">START A CONVERSATION</span>
+              <h2>
+                Have a Vision of
+                <br />
+                Your <em>Own?</em>
+              </h2>
+              <p>Let&apos;s discuss how Ryan Group can bring your next project to life.</p>
+              <div className="contact-actions">
+                <a
+                  href={project.isVerified ? enquiryHref : "/contacts#enquiry-form"}
+                  className="button golden-button"
+                >
+                  {project.isVerified ? enquiryLabel : "Discuss Your Project"} <Arrow />
+                </a>
+                <a href="/contacts" className="button button-outline">
+                  Contact Ryan Group <Arrow diagonal />
+                </a>
+              </div>
+            </div>
+          </section>
+  );
+
+  if (project.upcoming) {
+    return (
+      <RevealPage>
+        <div className="site project-detail-page">
+          <PageHeader active="Projects" />
+          <main>
+            {heroSection}
+            <UpcomingSections
+              project={project}
+              enquiryHref={enquiryHref}
+              enquiryLabel={enquiryLabel}
+              share={<ShareButton project={project} />}
+            />
+            {faqSection}
+            {relatedSection}
+            {closingSection}
+          </main>
+          <PageFooter topId="project-top" />
+        </div>
+      </RevealPage>
+    );
+  }
+
+  if (project.farm) {
+    return (
+      <RevealPage>
+        <div className="site project-detail-page">
+          <PageHeader active="Projects" />
+          <main>
+            {heroSection}
+            <SignatureSections
+              project={project}
+              enquiryHref={enquiryHref}
+              enquiryLabel={enquiryLabel}
+              icons={featureIcons}
+              share={<ShareButton project={project} />}
+              gallery={<ProjectGallery images={project.galleryImages} title={project.name} />}
+            />
+            {faqSection}
+            {relatedSection}
+            {closingSection}
+          </main>
+          <PageFooter topId="project-top" />
+        </div>
+      </RevealPage>
+    );
+  }
+
+  return (
+    <RevealPage>
+      <div className="site project-detail-page">
+        <PageHeader active="Projects" />
+        <main>
+          {heroSection}
 
           <section id="gallery" className="section pd-gallery-section">
             <div className="container">
@@ -616,70 +753,11 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
             </section>
           )}
 
-          <section className="section pd-faq">
-            <div className="container pd-faq-grid">
-              <div className="pd-faq-intro">
-                <div className="section-title reveal">
-                  <div className="eyebrow">
-                    <span />
-                    FAQ
-                  </div>
-                  <h2>
-                    Frequently Asked <em>Questions</em>
-                  </h2>
-                </div>
-                <p className="body-copy reveal">Learn more about the project.</p>
-                <a
-                  href={enquiryHref}
-                  className="text-link reveal"
-                >
-                  Ask Our Team <Arrow />
-                </a>
-              </div>
-              <FaqAccordion project={project} />
-            </div>
-          </section>
+          {faqSection}
 
-          <section id="projects" className="section projects-section">
-            <div className="container">
-              <FeaturedProjectsCarousel
-                eyebrow="OUR WORK"
-                initialSlug={suggestedProjects[0]?.slug}
-                projects={suggestedProjects}
-              />
-            </div>
-          </section>
+          {relatedSection}
 
-          <section
-            className="portfolio-closing pd-closing"
-            style={
-              project.isVerified
-                ? { backgroundImage: `url(${project.heroImage})` }
-                : { backgroundImage: `url(${closingImage})` }
-            }
-          >
-            <div className="portfolio-closing-overlay" />
-            <div className="container portfolio-closing-content reveal">
-              <span className="contact-kicker">START A CONVERSATION</span>
-              <h2>
-                Have a Vision of
-                <br />
-                Your <em>Own?</em>
-              </h2>
-              <p>Let&apos;s discuss how Ryan Group can bring your next project to life.</p>
-              <div className="contact-actions">
-                <a
-                  href={project.isVerified ? enquiryHref : "/contacts#enquiry-form"}
-                  className="button golden-button"
-                >
-                  {project.isVerified ? enquiryLabel : "Discuss Your Project"} <Arrow />
-                </a>
-                <a href="/contacts" className="button button-outline">
-                  Contact Ryan Group <Arrow diagonal />
-                </a>
-              </div>
-            </div>
-          </section>
+          {closingSection}
         </main>
         <PageFooter topId="project-top" />
       </div>

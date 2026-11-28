@@ -60,6 +60,8 @@ const actions: {
   text: string;
   cta: string;
   href: string;
+  /** The phone number or email address itself, shown on the card. */
+  detail?: string;
 }[] = [
   {
     icon: "building",
@@ -72,8 +74,9 @@ const actions: {
     icon: "phone",
     title: "Connect With Us",
     text: "Speak with our team about your requirements.",
-    cta: "Contact Us",
+    cta: "Call Now",
     href: `tel:${CONTACT_PHONE}`,
+    detail: site.phone.display,
   },
   {
     icon: "mail",
@@ -81,6 +84,7 @@ const actions: {
     text: "For partnerships, collaborations, and general inquiries.",
     cta: "Send Email",
     href: `mailto:${CONTACT_EMAIL}`,
+    detail: CONTACT_EMAIL,
   },
 ];
 
@@ -171,6 +175,7 @@ function ContactsPage() {
                         <span className="cp-action-copy">
                           <span className="cp-action-title">{action.title}</span>
                           <span className="cp-action-text">{action.text}</span>
+                          {action.detail && <span className="cp-action-detail">{action.detail}</span>}
                         </span>
                         <span className="cp-action-cta">
                           {action.cta} <Arrow />
@@ -226,7 +231,7 @@ function ContactsPage() {
                 </p>
               </div>
               <ul className="cp-help-grid">
-                {helpCards.map((card, index) => (
+                {helpCards.map((card) => (
                   <li className="cp-help-card reveal" key={card.label}>
                     <a href={card.href} onClick={() => formRef.current?.chooseTopic(card.topic)}>
                       <span className="cp-help-media">
@@ -234,7 +239,7 @@ function ContactsPage() {
                       </span>
                       <span className="cp-help-body">
                         <span className="cp-help-label">
-                          0{index + 1} <i /> {card.label}
+                          <i /> {card.label}
                         </span>
                         <span className="cp-help-title">{card.title}</span>
                         <span className="cp-help-text">{card.text}</span>
@@ -269,16 +274,15 @@ function ContactsPage() {
                     </h2>
                     <p>Share a few details about your project, and our team will get in touch.</p>
                     <ol className="cp-steps">
-                      <li>
-                        <span>01</span> Choose your inquiry type.
-                      </li>
-                      <li>
-                        <span>02</span> Share your project details.
-                      </li>
-                      <li>
-                        <span>03</span> Our team will connect with you.
-                      </li>
+                      <li>Choose your inquiry type.</li>
+                      <li>Share your project details.</li>
+                      <li>Our team will connect with you.</li>
                     </ol>
+                    <div className="cp-reach">
+                      <span className="cp-reach-label">Prefer to talk directly?</span>
+                      <a href={`tel:${CONTACT_PHONE}`}>{site.phone.display}</a>
+                      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                    </div>
                   </div>
                 </aside>
 
@@ -292,19 +296,14 @@ function ContactsPage() {
           <section className="contact-map-band">
             <div className="contact-map-lines" />
             <div className="container reveal">
-              <span>RYAN GROUP · MUMBAI</span>
+              <span>RYAN GROUP</span>
               <h2>
                 Building relationships
                 <br />
                 <em>beyond structures.</em>
               </h2>
-              <a
-                href="https://maps.google.com/?q=Mumbai+India"
-                target="_blank"
-                rel="noreferrer"
-                className="text-link"
-              >
-                Open in Maps <Arrow diagonal />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
+                Write to Us <Arrow diagonal />
               </a>
             </div>
           </section>

@@ -100,7 +100,6 @@ function ProjectsPage() {
               construction and a commitment to enduring quality.
             </p>
           </div>
-          <div className="portfolio-hero-number">03</div>
         </section>
 
         <section className="section portfolio-introduction">
@@ -144,13 +143,11 @@ function ProjectsPage() {
             </Heading>
             <div className="portfolio-metrics">
               {[
-                ["03", "Featured Projects"],
-                ["02", "Completed Buildings"],
-                ["01", "Now Open for EOI"],
-                ["01", "Commitment to Quality"],
-              ].map(([number, label], index) => (
+                ["3", "Featured Projects"],
+                ["3", "Plotted Developments"],
+                ["1", "Now Open for EOI"],
+              ].map(([number, label]) => (
                 <div className="portfolio-metric reveal" key={label}>
-                  <span>0{index + 1}</span>
                   <strong>{number}</strong>
                   <p>{label}</p>
                 </div>

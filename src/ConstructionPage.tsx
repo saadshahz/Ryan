@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { site } from "./siteConfig";
 import { fitWidth } from "./responsiveImage";
 import { PageFooter, PageHeader } from "./PageChrome";
+import { businessCategories, categoryAnchor, type BusinessCategory } from "./categoryData";
+import { projectPath, projects } from "./projectData";
 
 const constructionImages = {
   hero: fitWidth("https://images.unsplash.com/photo-1569169513673-2cecbfc943a9?auto=format&fit=crop&w=2200&q=90"),
@@ -9,14 +11,8 @@ const constructionImages = {
     "https://images.unsplash.com/photo-1770756248866-00b8b7c1dd75?auto=format&fit=crop&w=1300&q=88",
   residential:
     "https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=1100&q=86",
-  commercial:
-    "https://images.unsplash.com/photo-1573918644828-9598c67e680c?auto=format&fit=crop&w=1100&q=86",
-  planning:
-    "https://images.unsplash.com/photo-1760296404241-2d60056d401f?auto=format&fit=crop&w=1100&q=86",
-  projectOne:
-    "https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=1500&q=88",
-  projectTwo:
-    "https://images.unsplash.com/photo-1614595737683-1740e41bfaac?auto=format&fit=crop&w=1200&q=88",
+  // Real Ryan Emerald Valley render (public/emerald/web/), used for the Plotted Development card.
+  plotted: `${import.meta.env.BASE_URL}emerald/web/aerial-view-cover-1200.jpg`,
   quality:
     "https://images.unsplash.com/photo-1496236436299-cde70e3587cf?auto=format&fit=crop&w=1300&q=88",
   closing:
@@ -54,6 +50,48 @@ function Heading({
       </div>
       <h2>{children}</h2>
     </div>
+  );
+}
+
+function CategoryCard({ category }: { category: BusinessCategory }) {
+  const image =
+    category.slug === "residential"
+      ? constructionImages.residential
+      : category.slug === "plotted"
+        ? constructionImages.plotted
+        : null;
+  const alt =
+    category.slug === "plotted"
+      ? "Artist's impression of the Ryan Emerald Valley plotted development"
+      : `${category.title} architectural example`;
+  return (
+    <article className="capability-card reveal" id={categoryAnchor(category.slug)}>
+      <div className={`capability-image ${image ? "" : "is-pending"}`}>
+        {image ? (
+          <img loading="lazy" decoding="async" src={image} alt={alt} />
+        ) : (
+          <span className="capability-pending-label">Details to be announced</span>
+        )}
+      </div>
+      <div className="capability-copy">
+        <div className="capability-rule" />
+        <h3>{category.title}</h3>
+        <p>{category.detail}</p>
+        {category.slug === "plotted" ? (
+          <a href="#plotted-development" aria-label="View plotted development projects">
+            View Projects <Arrow diagonal />
+          </a>
+        ) : category.hasContent ? (
+          <a href="#construction-contact" aria-label={`Discuss ${category.title}`}>
+            Discuss Capability <Arrow diagonal />
+          </a>
+        ) : (
+          <a href="#construction-contact" aria-label={`Ask about ${category.title}`}>
+            Ask About This <Arrow diagonal />
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -127,7 +165,7 @@ function ConstructionPage() {
                   alt="Building under construction with a tower crane"
                 />
               </div>
-              <span className="construction-image-index">01 / FOUNDATION</span>
+              <span className="construction-image-index">FOUNDATION</span>
             </div>
             <div className="construction-intro-copy">
               <Heading eyebrow="OUR EXPERTISE">
@@ -167,37 +205,8 @@ function ConstructionPage() {
               </p>
             </div>
             <div className="capabilities-grid">
-              {[
-                [
-                  "Residential Construction",
-                  constructionImages.residential,
-                  "Creating thoughtfully planned residential spaces with an emphasis on functionality, quality, and enduring design.",
-                ],
-                [
-                  "Commercial Construction",
-                  constructionImages.commercial,
-                  "Developing professional environments designed to support business needs and long-term value.",
-                ],
-                [
-                  "Project Planning & Execution",
-                  constructionImages.planning,
-                  "Bringing projects from concept to completion through structured planning and coordinated execution.",
-                ],
-              ].map(([title, image, copy], index) => (
-                <article className="capability-card reveal" key={title}>
-                  <div className="capability-image">
-                    <img loading="lazy" decoding="async" src={image} alt={`${title} architectural example`} />
-                    <span>0{index + 1}</span>
-                  </div>
-                  <div className="capability-copy">
-                    <div className="capability-rule" />
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                    <a href="#construction-contact" aria-label={`Discuss ${title}`}>
-                      Discuss Capability <Arrow diagonal />
-                    </a>
-                  </div>
-                </article>
+              {businessCategories.map((category) => (
+                <CategoryCard category={category} key={category.slug} />
               ))}
             </div>
           </div>
@@ -232,10 +241,9 @@ function ConstructionPage() {
                   "Completion & Handover",
                   "Finalizing the project and preparing the completed space for its next chapter.",
                 ],
-              ].map(([title, copy], index) => (
+              ].map(([title, copy]) => (
                 <article className="process-step reveal" key={title}>
                   <div className="process-marker">
-                    <span>0{index + 1}</span>
                     <i />
                   </div>
                   <h3>{title}</h3>
@@ -246,57 +254,75 @@ function ConstructionPage() {
           </div>
         </section>
 
-        <section id="construction-projects" className="section construction-projects">
+        <section id="plotted-development" className="section construction-projects">
           <div className="container">
             <div className="construction-projects-heading">
-              <Heading eyebrow="SELECTED WORK">
-                Built to Make a
+              <Heading eyebrow="PLOTTED DEVELOPMENT">
+                Our Plotted
                 <br />
-                Lasting <em>Impression</em>
+                <em>Developments</em>
               </Heading>
               <div className="reveal">
                 <p>
-                  Explore a selection of projects that represent our commitment to construction and
-                  thoughtful development.
+                  Explore Ryan Group&apos;s projects. Each one has its own page with further
+                  details.
                 </p>
                 <a href="/projects" className="text-link">
                   View All Projects <Arrow />
                 </a>
               </div>
             </div>
-            <div className="construction-project-grid">
-              {[
-                ["Ryan Heights", "Residential Construction", constructionImages.projectOne, "01"],
-                [
-                  "Ryan Grand Residency",
-                  "Residential Development",
-                  constructionImages.projectTwo,
-                  "02",
-                ],
-              ].map(([title, category, image, number], index) => (
-                <article
-                  className={`construction-project reveal ${index === 0 ? "featured" : ""}`}
-                  key={title}
-                >
-                  <a href="/projects" className="construction-project-image">
-                    <img loading="lazy" decoding="async" src={image} alt={`${title} residential architecture`} />
-                    <span className="project-status">Completed</span>
+            <div className="plotted-grid">
+              {projects.map((project) => (
+                <article className="construction-project reveal" key={project.slug}>
+                  <a
+                    href={projectPath(project.slug)}
+                    className="construction-project-image"
+                    aria-label={`View ${project.name}`}
+                  >
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={project.cardImage.src}
+                      alt={project.cardImage.alt}
+                      className={project.cardFit ? "is-drawing" : undefined}
+                    />
+                    <span className="project-status">{project.status}</span>
                     <span className="construction-project-arrow">
                       <Arrow diagonal />
                     </span>
                   </a>
                   <div className="construction-project-info">
-                    <span>{number}</span>
                     <div>
-                      <p>{category} · Dummy Location</p>
-                      <h3>{title}</h3>
+                      <p>{project.isVerified ? project.location : "Location to be announced"}</p>
+                      <h3>{project.name}</h3>
                     </div>
-                    <a href="/projects">
+                    <a href={projectPath(project.slug)}>
                       View Project <Arrow />
                     </a>
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="residential-development" className="section residential-pending">
+          <div className="container">
+            <div className="pending-panel reveal">
+              <div className="pending-panel-lines" aria-hidden="true" />
+              <div className="pending-panel-copy">
+                <Heading eyebrow="RESIDENTIAL DEVELOPMENT">
+                  Residential projects
+                  <br />
+                  <em>to follow.</em>
+                </Heading>
+                <p>
+                  Residential Development projects will be presented in this section once their
+                  details are available.
+                </p>
+              </div>
+              <span className="pending-panel-tag">Content to follow</span>
             </div>
           </div>
         </section>
@@ -330,9 +356,8 @@ function ConstructionPage() {
                   "Thoughtful Planning",
                   "Attention to Detail",
                   "Lasting Value",
-                ].map((principle, index) => (
+                ].map((principle) => (
                   <div className="quality-principle reveal" key={principle}>
-                    <span>0{index + 1}</span>
                     <i />
                     <strong>{principle}</strong>
                   </div>

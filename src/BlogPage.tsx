@@ -284,7 +284,7 @@ function BlogPage() {
                           aria-label={`Page ${number}`}
                           onClick={() => goToPage(number)}
                         >
-                          {String(number).padStart(2, "0")}
+                          {number}
                         </button>
                       </li>
                     ))}

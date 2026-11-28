@@ -16,8 +16,6 @@ type Props = {
   projects?: Project[];
 };
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
 /**
  * Featured projects carousel used on the Homepage, the Projects page and project pages.
  * Built for any number of projects; with exactly two, the inactive project appears as a single
@@ -100,9 +98,8 @@ function FeaturedProjectsCarousel({
       onClick={() => goTo(projects.indexOf(item), side === "left" ? -1 : 1)}
       aria-label={`Show ${item.name}`}
     >
-      <img src={item.cardImage.src} alt="" loading="lazy" draggable={false} />
+      <img src={item.cardImage.src} alt="" loading="lazy" draggable={false} className={item.cardFit ? "is-drawing" : undefined} />
       <span className="fpc-preview-label">
-        <small>{item.number}</small>
         {item.name}
       </span>
     </button>
@@ -158,7 +155,7 @@ function FeaturedProjectsCarousel({
               key={project.slug}
               className={`fpc-media-inner ${direction === 1 ? "from-right" : "from-left"}`}
             >
-              <img loading="lazy" decoding="async" src={mainImage.src} alt={mainImage.alt} draggable={false} />
+              <img loading="lazy" decoding="async" src={mainImage.src} alt={mainImage.alt} draggable={false} className={project.cardFit ? "is-drawing" : undefined} />
             </div>
             <span className="fpc-badge">
               {project.badge ?? "Featured Project"}
@@ -167,11 +164,6 @@ function FeaturedProjectsCarousel({
 
           <div className="fpc-panel">
             <div key={project.slug} className="fpc-panel-inner">
-              <div className="fpc-counter">
-                <strong>{project.number}</strong>
-                <span>/ {pad(count)}</span>
-                <i aria-hidden="true" />
-              </div>
               <span className="fpc-category">{project.projectType}</span>
               <h3>{project.name}</h3>
               <p className="fpc-location">

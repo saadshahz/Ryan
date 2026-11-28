@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 
 type Story = {
   id: string;
-  number: string;
   title: string;
   category: string;
   description: string;
@@ -20,7 +19,6 @@ const base = import.meta.env.BASE_URL;
 const stories: Story[] = [
   {
     id: "craft",
-    number: "01",
     title: "The Art of Building",
     category: "Construction",
     description: "Every detail reflects our commitment to precision and quality.",
@@ -31,7 +29,6 @@ const stories: Story[] = [
   },
   {
     id: "vision",
-    number: "02",
     title: "Designed for Tomorrow",
     category: "Architecture",
     description: "A vision shaped by thoughtful design and enduring value.",
@@ -42,7 +39,6 @@ const stories: Story[] = [
   },
   {
     id: "journey",
-    number: "03",
     title: "Behind the Structure",
     category: "Behind the Scenes",
     description: "Discover the people, process, and purpose behind our work.",
@@ -164,9 +160,6 @@ function StoryCard({
         )}
       </div>
       <div className="story-overlay" aria-hidden="true" />
-      <span className="story-number" aria-hidden="true">
-        {story.number}
-      </span>
       {active && playing && (
         <span className="story-live" aria-hidden="true">
           <i />
@@ -361,7 +354,6 @@ function HomeStories() {
   };
 
   const activeStory = stories[activeIndex];
-  const position = playable.indexOf(activeIndex) + 1;
 
   return (
     <section
@@ -399,10 +391,6 @@ function HomeStories() {
         {hasPlaylist && (
           <div className="inside-player-bar reveal">
             <p className="inside-now" aria-live="polite">
-              <span>
-                {String(position).padStart(2, "0")} / {String(playable.length).padStart(2, "0")}
-              </span>
-              <i aria-hidden="true" />
               {playingIndex !== null ? "Now playing" : "Paused"}: <strong>{activeStory.title}</strong>
             </p>
             <button

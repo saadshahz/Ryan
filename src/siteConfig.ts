@@ -2,20 +2,23 @@
  * Site-wide business details, used by the footer, Contact page, enquiry form and the
  * floating contact button.
  *
- * ⚠️ BEFORE LAUNCH: every value marked PLACEHOLDER is dummy presentation data.
- * Replace it with Ryan Group's verified details (see README → "Before you deploy").
+ * Email and phone are the official details supplied by Ryan Group. Values marked PLACEHOLDER are
+ * still dummy presentation data: replace them with verified details (see README → "Before you deploy").
  */
 export const site = {
   name: "Ryan Group",
 
-  /** PLACEHOLDER: public enquiry email (also receives the enquiry form's email draft). */
-  email: "hello@ryangroup.example",
+  /** Official sales email (also receives the enquiry form's email draft). */
+  email: "sales@ryanventures.in",
 
-  /** PLACEHOLDER: public phone number. `tel` is digits with country code for tel: links. */
-  phone: { display: "+91 98000 00000", tel: "+919800000000" },
+  /**
+   * Official phone number, supplied as 9902306045. `tel` is digits with the +91 India country code
+   * for tel: links; `display` is the readable form.
+   */
+  phone: { display: "+91 99023 06045", tel: "+919902306045" },
 
-  /** PLACEHOLDER: office address lines shown in the footer. */
-  address: ["Ryan House, Business District,", "Mumbai, India 400001"],
+  /** Postal address lines for the footer. Empty until Ryan Group supplies a verified address. */
+  address: [] as string[],
 
   /** PLACEHOLDER: replace with Ryan Group's own profile URLs. */
   socials: {

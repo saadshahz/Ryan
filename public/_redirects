@@ -1,3 +1,7 @@
 # Netlify / Cloudflare Pages: serve the single-page app for every route
 # (e.g. /projects/ryan-heights, /blog/...). Real files in dist/ are served first.
+# Retired project pages go to the project list.
+/projects/ryan-heights            /projects   302
+/projects/ryan-grand-residency    /projects   302
+
 /*    /index.html   200

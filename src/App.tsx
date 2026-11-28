@@ -13,6 +13,7 @@ import NotFoundPage from "./NotFoundPage";
 import FeaturedProjectsCarousel from "./FeaturedProjectsCarousel";
 import HomeStories from "./HomeStories";
 import HeroVideo from "./HeroVideo";
+import { businessCategories, categoryAnchor } from "./categoryData";
 
 const images = {
   hero: fitWidth("https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=2200&q=90"),
@@ -149,11 +150,6 @@ function App() {
                 </a>
               </div>
             </div>
-            <div className="hero-index">
-              <span>01</span>
-              <i />
-              <span>05</span>
-            </div>
           </div>
           <a href="#construction" className="scroll-cue">
             <span>Scroll to discover</span>
@@ -178,33 +174,19 @@ function App() {
               </p>
             </div>
             <div className="expertise-grid">
-              {[
-                [
-                  "01",
-                  "Residential Construction",
-                  "Purposeful homes crafted around modern life, comfort, and enduring quality.",
-                ],
-                [
-                  "02",
-                  "Commercial Construction",
-                  "High-performing spaces that balance business ambition with architectural clarity.",
-                ],
-                [
-                  "03",
-                  "Project Planning & Execution",
-                  "Precise coordination from first concept through to successful completion.",
-                ],
-              ].map(([number, title, copy]) => (
-                <article className="expertise-card reveal" key={title}>
+              {businessCategories.map((category) => (
+                <article className="expertise-card reveal" key={category.slug}>
                   <div className="line-icon">
                     <span />
                     <i />
                     <b />
                   </div>
-                  <span className="card-number">{number}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                  <a href="#projects" aria-label={`Learn about ${title}`}>
+                  <h3>{category.title}</h3>
+                  <p>{category.summary}</p>
+                  <a
+                    href={`/construction#${categoryAnchor(category.slug)}`}
+                    aria-label={`Learn about ${category.title}`}
+                  >
                     <Arrow diagonal />
                   </a>
                 </article>
@@ -241,9 +223,8 @@ function App() {
                 ["Integrity Always", "Trust is the foundation of every relationship."],
                 ["Thoughtful Execution", "We plan with care and deliver with precision."],
                 ["Long-Term Vision", "We build value designed to endure and evolve."],
-              ].map(([title, copy], index) => (
+              ].map(([title, copy]) => (
                 <article className="value-item reveal" key={title}>
-                  <span>0{index + 1}</span>
                   <div className="value-mark" />
                   <h3>{title}</h3>
                   <p>{copy}</p>
@@ -268,7 +249,7 @@ function App() {
               Our vision is to grow beyond construction, creating opportunities in real estate and
               future development while maintaining the values that define Ryan Group.
             </p>
-            <a href="/about#business-verticals" className="button golden-button">
+            <a href="/about#vision" className="button golden-button">
               Explore Our Vision <Arrow />
             </a>
           </div>
@@ -300,6 +281,10 @@ function App() {
                 Discuss a Project <Arrow diagonal />
               </a>
             </div>
+            <p className="contact-direct">
+              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
           </div>
         </section>
       </main>

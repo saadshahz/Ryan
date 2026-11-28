@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Expand, Images, Play, X } from "lucide-react";
 import type { ProjectImage } from "./projectData";
 
-const pad = (value: number) => String(value).padStart(2, "0");
 const wrap = (index: number, count: number) => (index + count) % count;
 
 /** Pauses every other video on the page, so only one plays at a time. */
@@ -157,8 +156,10 @@ export function Lightbox({
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
       <div className="pd-lightbox-bar">
-        <span className="pd-lightbox-count" aria-live="polite">
-          {pad(index + 1)} <i>/</i> {pad(count)}
+        <span className="pd-lightbox-count">
+          <span className="sr-only" aria-live="polite">
+            {current.video ? "Film" : "Image"} {index + 1} of {count}
+          </span>
         </span>
         <span className="pd-lightbox-title">{title}</span>
         <button
@@ -277,9 +278,6 @@ export default function ProjectGallery({
               <small>Play Film</small>
             </span>
           )}
-          <span className="pd-gallery-count">
-            {pad(active + 1)} <i>/</i> {pad(count)}
-          </span>
           {!current.video && (
             <span className="pd-gallery-expand" aria-hidden="true">
               <Expand />
@@ -302,7 +300,6 @@ export default function ProjectGallery({
                     <Play />
                   </span>
                 )}
-                <span className="pd-gallery-thumb-index">{pad(imageIndex + 1)}</span>
               </button>
             ))}
           </div>

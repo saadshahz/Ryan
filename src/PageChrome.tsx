@@ -140,7 +140,7 @@ export function PageHeader({ active, solid = false }: { active: string; solid?: 
         inert={!menuOpen}
       >
         <nav aria-label="Mobile navigation">
-          {navigation.map(([label, href], index) => (
+          {navigation.map(([label, href]) => (
             <a
               key={href}
               href={href}
@@ -148,7 +148,6 @@ export function PageHeader({ active, solid = false }: { active: string; solid?: 
               className={label === active ? "is-current" : undefined}
               aria-current={label === active ? "page" : undefined}
             >
-              <span>0{index + 1}</span>
               {label}
             </a>
           ))}
@@ -213,7 +212,7 @@ export function PageFooter({ topId }: { topId: string }) {
         <div className="footer-column">
           <h3>Our Businesses</h3>
           <a href="/construction">Construction</a>
-          <a href="/about#business-verticals">
+          <a href="/about#vision">
             Real Estate <small>Coming Soon</small>
           </a>
         </div>
@@ -221,14 +220,16 @@ export function PageFooter({ topId }: { topId: string }) {
           <h3>Get in Touch</h3>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-          <p>
-            {site.address.map((line, index) => (
-              <Fragment key={line}>
-                {index > 0 && <br />}
-                {line}
-              </Fragment>
-            ))}
-          </p>
+          {site.address.length > 0 && (
+            <p>
+              {site.address.map((line, index) => (
+                <Fragment key={line}>
+                  {index > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
+            </p>
+          )}
         </div>
       </div>
       <div className="container footer-bottom">
