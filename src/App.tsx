@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { site } from "./siteConfig";
 import { fitWidth } from "./responsiveImage";
 import { PageFooter, PageHeader } from "./PageChrome";
+import OfficeAddress from "./OfficeAddress";
 import AboutPage from "./AboutPage";
 import ConstructionPage from "./ConstructionPage";
 import ProjectsPage from "./ProjectsPage";
@@ -282,9 +283,10 @@ function App() {
               </a>
             </div>
             <p className="contact-direct">
-              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
             </p>
+            <OfficeAddress className="contact-office" />
           </div>
         </section>
       </main>

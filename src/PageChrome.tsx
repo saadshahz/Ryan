@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { site } from "./siteConfig";
+import OfficeAddress from "./OfficeAddress";
 
 const navigation = [
   ["Home", "/"],
@@ -220,16 +221,7 @@ export function PageFooter({ topId }: { topId: string }) {
           <h3>Get in Touch</h3>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-          {site.address.length > 0 && (
-            <p>
-              {site.address.map((line, index) => (
-                <Fragment key={line}>
-                  {index > 0 && <br />}
-                  {line}
-                </Fragment>
-              ))}
-            </p>
-          )}
+          {site.address.length > 0 && <OfficeAddress />}
         </div>
       </div>
       <div className="container footer-bottom">

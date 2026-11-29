@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { site } from "./siteConfig";
 import EnquiryForm, { CONTACT_EMAIL, type EnquiryFormHandle, type Topic } from "./EnquiryForm";
 import { Arrow, PageFooter, PageHeader, RevealPage } from "./PageChrome";
+import OfficeAddress from "./OfficeAddress";
 
 /* Contact details come from src/siteConfig.ts. */
 const CONTACT_PHONE = site.phone.tel;
@@ -19,7 +20,7 @@ const images = {
   enquiry: unsplash("1770756248866-00b8b7c1dd75", 1200),
 };
 
-type IconName = "building" | "phone" | "mail";
+type IconName = "building" | "phone" | "mail" | "pin";
 
 function ContactIcon({ name }: { name: IconName }) {
   const paths: Record<IconName, ReactNode> = {
@@ -36,6 +37,12 @@ function ContactIcon({ name }: { name: IconName }) {
       <>
         <rect x="3" y="5" width="18" height="14" rx="1.5" />
         <path d="m3.5 6 8.5 7 8.5-7" />
+      </>
+    ),
+    pin: (
+      <>
+        <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+        <circle cx="12" cy="10" r="2.4" />
       </>
     ),
   };
@@ -60,8 +67,10 @@ const actions: {
   text: string;
   cta: string;
   href: string;
-  /** The phone number or email address itself, shown on the card. */
+  /** The phone number, email address or street address itself, shown on the card. */
   detail?: string;
+  /** Opens in a new tab (map link). */
+  external?: boolean;
 }[] = [
   {
     icon: "building",
@@ -85,6 +94,15 @@ const actions: {
     cta: "Send Email",
     href: `mailto:${CONTACT_EMAIL}`,
     detail: CONTACT_EMAIL,
+  },
+  {
+    icon: "pin",
+    title: "Visit Our Office",
+    text: "Our office is in Arekere, Bannerghatta Road, Bengaluru.",
+    cta: "Get Directions",
+    href: site.addressMapUrl,
+    detail: site.address.join(" "),
+    external: true,
   },
 ];
 
@@ -168,7 +186,11 @@ function ContactsPage() {
                 <ul className="cp-actions">
                   {actions.map((action) => (
                     <li key={action.title}>
-                      <a className="cp-action" href={action.href}>
+                      <a
+                        className="cp-action"
+                        href={action.href}
+                        {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
                         <span className="cp-action-icon">
                           <ContactIcon name={action.icon} />
                         </span>
@@ -280,8 +302,9 @@ function ContactsPage() {
                     </ol>
                     <div className="cp-reach">
                       <span className="cp-reach-label">Prefer to talk directly?</span>
-                      <a href={`tel:${CONTACT_PHONE}`}>{site.phone.display}</a>
                       <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                      <a href={`tel:${CONTACT_PHONE}`}>{site.phone.display}</a>
+                      <OfficeAddress className="cp-office" />
                     </div>
                   </div>
                 </aside>

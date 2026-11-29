@@ -747,7 +747,7 @@ h2 em {
   margin-top: auto;
 }
 .disabled-link {
-  color: #9b958d;
+  color: #767068;
   text-transform: uppercase;
   font-size: 8px;
   font-weight: 600;
@@ -810,7 +810,7 @@ h2 em {
   font: 500 21px var(--serif);
 }
 .value-item p {
-  color: #817b73;
+  color: #6b655c;
   font-size: 10px;
   line-height: 1.8;
   margin-top: 13px;
@@ -2119,7 +2119,7 @@ footer {
 .about-soon {
   padding-bottom: 8px;
   border-bottom: 1px solid #cfc7bb;
-  color: #9b958d;
+  color: #767068;
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2975,7 +2975,7 @@ footer {
 }
 
 .construction-project-info p {
-  color: #858078;
+  color: #6b655c;
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -4524,7 +4524,7 @@ footer {
 }
 .cp-field input::placeholder,
 .cp-field textarea::placeholder {
-  color: #9a9389;
+  color: #767068;
 }
 .cp-field input:focus,
 .cp-field select:focus,
@@ -7583,7 +7583,7 @@ ol.bd-list li::before {
   font: 500 34px / 1 var(--serif);
 }
 .fpc-counter span {
-  color: #8a7f72;
+  color: #6b655c;
   font: 400 14px / 1 var(--serif);
 }
 .fpc-counter i {
@@ -9821,4 +9821,406 @@ img.is-drawing,
 
 .pd-hero-plain .pd-hero-meta dd i {
   flex: none;
+}
+
+/* ==== Readability pass: minimum text sizes (generated from a site-wide audit) ====
+ * Labels and micro text: 12-13px. Supporting copy: 14-15px. Footer links: 14px. Hero and closing intros: 17px.
+ * Applied at mobile (<768px), desktop (>=768px) or both, according to where the text was below the floor. */
+
+.site div.footer-column > a > small {
+  font-size: 11px;
+}
+
+.site a.bd-back-link,
+.site a.fpc-all-link,
+.site a.fpc-enquire,
+.site a.fpc-view,
+.site a.pd-line-button,
+.site a.text-link,
+.site article.re-dimension-card > small,
+.site article.re-dimension-card > span,
+.site article.re-highlight > span,
+.site aside.bd-callout > span,
+.site button.bd-share-copy,
+.site button.bl-page-step,
+.site button.inside-sound,
+.site button.pd-line-button,
+.site button.re-masterplan-image > span,
+.site div.about-experience-badge > span,
+.site div.about-hero-marker > span,
+.site div.bd-meta > span,
+.site div.bd-meta > time,
+.site div.bl-card-foot > time,
+.site div.bl-featured-kicker > span,
+.site div.bl-filters > button,
+.site div.breadcrumb > a,
+.site div.breadcrumb > span,
+.site div.breadcrumb > strong,
+.site div.breadcrumb.cp-breadcrumb > a,
+.site div.breadcrumb.cp-breadcrumb > span,
+.site div.breadcrumb.cp-breadcrumb > strong,
+.site div.capability-copy > a,
+.site div.construction-hero-side > span,
+.site div.construction-project-info > a,
+.site div.construction-project-info > div > p,
+.site div.container > span,
+.site div.cp-field > label,
+.site div.cp-field.full > label,
+.site div.eyebrow,
+.site div.eyebrow.light,
+.site div.hero-eyebrow,
+.site div.inside-signature,
+.site div.inside-signature > b,
+.site div.leader-photo > span,
+.site div.philosophy-visual > span,
+.site div.portfolio-metric > p,
+.site div.quality-stamp > span,
+.site div.re-pricing-card > span,
+.site div.sf-entrance-panel > span,
+.site div.sf-location-info > div > h3,
+.site dl.pd-hero-meta > div > dt,
+.site dl.pd-location-list > div > dt,
+.site dl.sf-facts > div > dt,
+.site fieldset.cp-topics > legend,
+.site figure.bd-quote > figcaption,
+.site h3.up-subhead,
+.site li > button > span,
+.site nav.bl-breadcrumb > a,
+.site nav.bl-breadcrumb > span,
+.site nav.bl-breadcrumb > strong,
+.site nav.bl-breadcrumb.bd-breadcrumb > a,
+.site nav.bl-breadcrumb.bd-breadcrumb > span,
+.site nav.bl-breadcrumb.bd-breadcrumb > strong,
+.site p.bl-meta,
+.site p.bl-meta > span,
+.site p.bl-meta > time,
+.site p.fpc-location,
+.site p.inside-now,
+.site p.inside-now > strong,
+.site p.re-masterplan-full > a,
+.site p.re-masterplan-note,
+.site span.bd-author,
+.site span.bd-category,
+.site span.bd-share-label,
+.site span.bl-badge,
+.site span.bl-card-cta,
+.site span.bl-cta-eyebrow,
+.site span.bl-filter-count,
+.site span.bl-kicker-label,
+.site span.construction-image-index,
+.site span.contact-kicker,
+.site span.cp-action-cta,
+.site span.cp-form-kicker,
+.site span.cp-help-cta,
+.site span.cp-help-label,
+.site span.cp-reach-label,
+.site span.fpc-badge,
+.site span.fpc-category,
+.site span.mv-label,
+.site span.pd-map-label,
+.site span.pending-panel-tag,
+.site span.project-status,
+.site span.sf-tag,
+.site span.story-category {
+  font-size: 12px;
+}
+
+.site a.button.button-ghost,
+.site a.button.button-outline,
+.site a.button.golden-button,
+.site button.button.golden-button,
+.site div.container.footer-bottom > p,
+.site div.socials > a {
+  font-size: 13px;
+}
+
+.site div.bd-foot-row > p,
+.site div.capabilities-heading > p,
+.site div.construction-projects-heading > div > p,
+.site div.cp-enquiry-visual-copy > p,
+.site div.cp-form-foot > p,
+.site div.cp-form-head > p,
+.site div.expertise-heading > p,
+.site div.foundation-top > p,
+.site div.inside-aside > p,
+.site div.mission-block > div > p,
+.site div.pd-faq-panel > div > p,
+.site div.pending-panel-copy > p,
+.site div.philosophy-copy > p,
+.site div.process-heading > p,
+.site div.re-approvals > p,
+.site div.sf-caveats > p,
+.site div.sf-caveats.up-status > p,
+.site div.sf-entrance-panel > p,
+.site div.vision-block > div > p,
+.site figure.bd-figure > figcaption,
+.site label.cp-topic > span,
+.site ol.cp-steps > li,
+.site p.bl-note,
+.site p.pd-gallery-note,
+.site p.portfolio-intro-copy,
+.site p.quality-lead,
+.site p.re-pricing-disclaimer,
+.site p.sf-cta-note,
+.site p.sf-note,
+.site p.sf-note.centered,
+.site span.cp-action-text,
+.site span.cp-help-text,
+.site span.cp-req,
+.site span.pd-map-note,
+.site span.pd-map-tag > small,
+.site ul.sf-chips > li {
+  font-size: 14px;
+}
+
+.site article.about-value-card > p,
+.site article.expertise-card > p,
+.site article.process-step > p,
+.site article.value-item > p,
+.site div.bl-card-body > p,
+.site div.capability-copy > p,
+.site div.footer-brand > p,
+.site div.journey-step > p,
+.site div.metric > small,
+.site div.story-content > p,
+.site li.pd-feature > p,
+.site p.body-copy {
+  font-size: 15px;
+}
+
+.site div.container.about-closing-content > p,
+.site div.container.about-hero-content > p,
+.site div.container.construction-closing-content > p,
+.site div.container.construction-hero-content > p,
+.site div.container.contact-inner > p,
+.site div.container.portfolio-closing-content > p,
+.site div.container.portfolio-hero-content > p,
+.site div.container.vision-content > p,
+.site p.pd-hero-subtitle {
+  font-size: 17px;
+}
+
+@media (max-width: 767px) {
+  .site span.wa-tip {
+    font-size: 12px;
+  }
+  
+  .site div.hero-copy > p {
+    font-size: 17px;
+  }
+  }
+
+@media (min-width: 768px) {
+  .site a.back-top,
+  .site a.scroll-cue > span,
+  .site dl > div > dt {
+    font-size: 12px;
+  }
+  
+  .site a.active-nav,
+  .site a.header-cta.golden-button,
+  .site div.container.footer-bottom > div > span,
+  .site nav.desktop-nav > a {
+    font-size: 13px;
+  }
+  
+  .site div.footer-column > a,
+  .site div.footer-column.contact-details > a {
+    font-size: 14px;
+  }
+  }
+
+/* ==== Readability pass: headings ==== */
+.site h1,
+.site h2 {
+  font-weight: 600;
+}
+.site h1 em,
+.site h2 em {
+  font-weight: 500;
+}
+.site h1,
+.site .section-title h2 {
+  letter-spacing: -0.022em;
+}
+.site h2 {
+  line-height: 1.1;
+}
+.site h3 {
+  font-weight: 600;
+}
+.site .inside-heading .section-title h2 {
+  font-weight: 500;
+}
+.site .footer-column h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.site .pd-feature h3 {
+  font-size: 20px;
+}
+.site .pd-faq-question {
+  font-size: 20px;
+  font-weight: 600;
+}
+.site .leader-card h3 {
+  font-size: 22px;
+}
+
+/* ==== Readability pass: gold text on light backgrounds ====
+ * The bright brand gold (#d4af37) is only about 2:1 against ivory and white. On light sections the
+ * eyebrow labels and heading accents use a deeper gold; dark and image sections keep the bright gold. */
+:root {
+  --gold-ink: #8a6526;
+  --gold-ink-display: #9a7416;
+}
+.site :is(.about-values, .capabilities-section, .construction-intro, .construction-projects, .cp-help, .foundation-section, .inside-section, .intro-section, .leadership-section, .pd-faq, .pd-features, .pd-location, .pd-overview, .portfolio-introduction, .portfolio-showcase, .project-philosophy, .projects-section, .quality-section, .re-dimensions, .re-pricing, .residential-pending, .sf-categories, .sf-clubhouse, .sf-entrance, .sf-villas, .bd-related, .bl-listing, .mission-block, .cp-hero, .bl-top) .eyebrow:not(.light),
+.site .mission-block .mv-label {
+  color: var(--gold-ink);
+}
+.site :is(.about-values, .capabilities-section, .construction-intro, .construction-projects, .cp-help, .foundation-section, .inside-section, .intro-section, .leadership-section, .pd-faq, .pd-features, .pd-location, .pd-overview, .portfolio-introduction, .portfolio-showcase, .project-philosophy, .projects-section, .quality-section, .re-dimensions, .re-pricing, .residential-pending, .sf-categories, .sf-clubhouse, .sf-entrance, .sf-villas, .bd-related, .bl-listing, .mission-block, .cp-hero, .bl-top) :is(h1, h2) em {
+  color: var(--gold-ink-display);
+}
+
+/* ==== Office address (footer, homepage contact block, Contact page) ==== */
+.office-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-style: normal;
+  line-height: 1.65;
+}
+.office-address svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--gold);
+}
+.footer-column .office-address {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+.contact-office {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  color: var(--white);
+  font: 500 clamp(16px, 4.2vw, 19px) / 1.6 var(--serif);
+  text-align: left;
+}
+.cp-reach .cp-office {
+  margin: 10px 0 0 5px;
+  color: var(--white);
+  font-size: 15px;
+}
+.footer-column a,
+.footer-column p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.site .metrics-grid.is-three .metric small {
+  font-size: 15px;
+}
+.site .eyebrow {
+  font-size: 12px;
+}
+
+/* ==== Readability pass: text over images and video ====
+ * Stronger navy washes behind hero, closing and story-card text, brighter supporting copy, and a text
+ * shadow on small labels that sit over photography. */
+.hero-overlay,
+.hero.has-video .hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(3, 18, 41, 0.94) 0%, rgba(3, 18, 41, 0.8) 46%, rgba(3, 18, 41, 0.38) 78%),
+    linear-gradient(0deg, rgba(3, 18, 41, 0.58), transparent 52%),
+    linear-gradient(180deg, rgba(3, 18, 41, 0.5), transparent 26%);
+}
+.about-hero-overlay,
+.portfolio-hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(3, 18, 41, 0.95), rgba(3, 18, 41, 0.76) 58%, rgba(3, 18, 41, 0.36)),
+    linear-gradient(0deg, rgba(3, 18, 41, 0.5), transparent 50%);
+}
+.construction-hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(3, 18, 41, 0.95), rgba(3, 18, 41, 0.78) 54%, rgba(3, 18, 41, 0.34)),
+    linear-gradient(0deg, rgba(3, 18, 41, 0.55), transparent 55%);
+}
+.vision-overlay {
+  background: linear-gradient(90deg, rgba(3, 18, 41, 0.92), rgba(3, 18, 41, 0.62) 65%, rgba(3, 18, 41, 0.34));
+}
+.portfolio-closing-overlay {
+  background: rgba(3, 18, 41, 0.87);
+}
+.story-overlay {
+  background:
+    linear-gradient(0deg, rgba(3, 18, 41, 0.97) 0%, rgba(3, 18, 41, 0.88) 40%, rgba(3, 18, 41, 0.32) 72%, rgba(3, 18, 41, 0.05) 92%),
+    linear-gradient(180deg, rgba(3, 18, 41, 0.62) 0%, rgba(3, 18, 41, 0.25) 16%, transparent 30%);
+}
+@media (max-width: 767px) {
+  .hero-overlay,
+  .hero.has-video .hero-overlay,
+  .about-hero-overlay,
+  .portfolio-hero-overlay,
+  .construction-hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(3, 18, 41, 0.8) 0%, rgba(3, 18, 41, 0.72) 45%, rgba(3, 18, 41, 0.86) 100%);
+  }
+}
+.story-content p {
+  color: rgba(255, 255, 255, 0.93);
+}
+.story-category,
+.story-content h3,
+.hero-eyebrow,
+.about-hero-marker span {
+  text-shadow: 0 1px 14px rgba(3, 18, 41, 0.75);
+}
+.site :is(.hero-copy, .about-hero-content, .construction-hero-content, .portfolio-hero-content, .about-closing-content, .construction-closing-content, .portfolio-closing-content, .contact-inner, .vision-content) > p {
+  color: rgba(255, 255, 255, 0.92);
+}
+.contact-kicker {
+  color: #e2bf49;
+}
+.site :is(.hero, .about-hero, .construction-hero, .portfolio-hero) .breadcrumb a {
+  color: rgba(255, 255, 255, 0.82);
+}
+.site .footer-brand > p {
+  color: rgba(255, 255, 255, 0.8);
+}
+.site .footer-bottom,
+.site .footer-bottom p,
+.site .footer-bottom span,
+.site .back-top {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Footer: a wider contact column keeps each address line on one line. */
+@media (min-width: 1101px) {
+  .footer-grid {
+    grid-template-columns: 1.1fr 0.6fr 0.8fr 1.5fr;
+    gap: 5%;
+  }
+}
+
+/* Supporting text on light backgrounds that measured below 4.5:1. */
+.site .foundation-top p,
+.site .bl-card-foot time,
+.site .bl-meta,
+.site .bl-note,
+.site .bd-meta {
+  color: rgb(95, 89, 80);
+}
+.site .mission-block .mv-label {
+  color: #7a5a1a;
+}
+
+.site .cp-breadcrumb a {
+  color: rgb(95, 89, 80);
+}
+
+body .wa-tip {
+  font-size: 12px;
 }

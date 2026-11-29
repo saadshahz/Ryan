@@ -2,7 +2,7 @@
  * Site-wide business details, used by the footer, Contact page, enquiry form and the
  * floating contact button.
  *
- * Email and phone are the official details supplied by Ryan Group. Values marked PLACEHOLDER are
+ * Email, phone and office address are the official details supplied by Ryan Group. Values marked PLACEHOLDER are
  * still dummy presentation data: replace them with verified details (see README → "Before you deploy").
  */
 export const site = {
@@ -17,8 +17,17 @@ export const site = {
    */
   phone: { display: "+91 99023 06045", tel: "+919902306045" },
 
-  /** Postal address lines for the footer. Empty until Ryan Group supplies a verified address. */
-  address: [] as string[],
+  /** Official office address, one line per entry (footer, Contact page, homepage contact section). */
+  address: [
+    "#140, Ground Floor, Syndicate Bank Colony,",
+    "3rd Cross, Arekere, Bannerghatta Road,",
+    "Bengaluru - 560 076.",
+  ],
+
+  /** Google Maps search for the office address (opens in a new tab; no extra contact data). */
+  addressMapUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("#140, Ground Floor, Syndicate Bank Colony, 3rd Cross, Arekere, Bannerghatta Road, Bengaluru - 560 076"),
 
   /** PLACEHOLDER: replace with Ryan Group's own profile URLs. */
   socials: {
