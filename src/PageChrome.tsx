@@ -22,17 +22,17 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
+/**
+ * The official Ryan Group logo (public/logo.PNG: gold artwork on a transparent background, 559 x 446).
+ * Shared by the header (desktop and mobile) and the footer; the header logo links to the homepage.
+ * The file name is case-sensitive on Vercel: keep "logo.PNG" exactly.
+ */
+export const LOGO_SRC = `${import.meta.env.BASE_URL}logo.PNG`;
+
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <a href="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Ryan Group home">
-      <span className="logo-mark">
-        <span>R</span>
-        <i />
-      </span>
-      <span className="logo-copy">
-        <strong>RYAN</strong>
-        <small>GROUP</small>
-      </span>
+    <a href="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Ryan Group Home">
+      <img src={LOGO_SRC} alt="Ryan Group" width={559} height={446} decoding="async" />
     </a>
   );
 }
