@@ -57,7 +57,7 @@ export const dollarsLayout: Project = {
     ["2.35 Acres", "Total Area"],
     ["57 Plots", "Total Number of Plots"],
     ["3 Dimensions", "Plot Dimensions"],
-    ["NULL", "Starting Price"],
+    ["Price Upon Inquiry", "Starting Price"],
   ],
   plotDimensions: ["9.14 × 12.19 m", "9.14 × 15.24 m", "Odd"],
   address: {
@@ -95,7 +95,7 @@ export const dollarsLayout: Project = {
     },
     {
       question: "What is the price?",
-      answer: "Starting Price: NULL.",
+      answer: "Starting Price: Price Upon Inquiry.",
     },
     {
       question: "Is the project BMRDA approved or RERA registered?",
