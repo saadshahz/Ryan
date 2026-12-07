@@ -21,7 +21,7 @@ type Props = {
  * Built for any number of projects; with exactly two, the inactive project appears as a single
  * side preview and a decorative gold frame balances the opposite side.
  */
-function FeaturedProjectsCarousel({
+function  FeaturedProjectsCarousel({
   eyebrow = "OUR PROJECTS",
   title = (
     <>
@@ -89,6 +89,8 @@ function FeaturedProjectsCarousel({
   };
 
   const mainImage = project.carouselImage ?? project.galleryImages[0] ?? project.cardImage;
+  const previewImage = (item: Project) =>
+    item.carouselFit === "contain" ? item.carouselImage ?? item.cardImage : item.cardImage;
 
   const renderPreview = (item: Project, side: "left" | "right") => (
     <button
@@ -98,7 +100,13 @@ function FeaturedProjectsCarousel({
       onClick={() => goTo(projects.indexOf(item), side === "left" ? -1 : 1)}
       aria-label={`Show ${item.name}`}
     >
-      <img src={item.cardImage.src} alt="" loading="lazy" draggable={false} className={item.cardFit ? "is-drawing" : undefined} />
+      <img
+        src={previewImage(item).src}
+        alt=""
+        loading="lazy"
+        draggable={false}
+        className={item.carouselFit === "contain" ? "is-contained" : item.cardFit ? "is-drawing" : undefined}
+      />
       <span className="fpc-preview-label">
         {item.name}
       </span>
@@ -155,7 +163,14 @@ function FeaturedProjectsCarousel({
               key={project.slug}
               className={`fpc-media-inner ${direction === 1 ? "from-right" : "from-left"}`}
             >
-              <img loading="lazy" decoding="async" src={mainImage.src} alt={mainImage.alt} draggable={false} className={project.cardFit ? "is-drawing" : undefined} />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={mainImage.src}
+                alt={mainImage.alt}
+                draggable={false}
+                className={project.carouselFit === "contain" ? "is-contained" : project.cardFit ? "is-drawing" : undefined}
+              />
             </div>
             <span className="fpc-badge">
               {project.badge ?? "Featured Project"}

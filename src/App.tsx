@@ -14,6 +14,8 @@ import NotFoundPage from "./NotFoundPage";
 import FeaturedProjectsCarousel from "./FeaturedProjectsCarousel";
 import HomeStories from "./HomeStories";
 import HeroVideo from "./HeroVideo";
+import CategoryIllustration from "./CategoryIllustration";
+import { LOGO_SRC } from "./PageChrome";
 import { businessCategories, categoryAnchor } from "./categoryData";
 
 const images = {
@@ -130,13 +132,25 @@ function App() {
           <div className="container
            hero-content">
             <div className="hero-copy">
+              {/* <div className="hero-brand">
+                <img
+                  className="hero-logo"
+                  src={LOGO_SRC}
+                  alt="Ryan Group"
+                  width={559}
+                  height={446}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+                {site.tagline && <p className="hero-tagline">{site.tagline}</p>}
+              </div> */}
               <div className="hero-eyebrow">
                 RYAN GROUP <span /> CONSTRUCTION &amp; DEVELOPMENT
               </div>
               <h1>
-                Built on Trust.
+               THE SIGNATURE OF
                 <br />
-                <em>Designed for Tomorrow.</em>
+                <em>EXCELLENCE.</em>
               </h1>
               <p>
                 Creating enduring spaces through thoughtful construction, quality craftsmanship, and
@@ -177,11 +191,7 @@ function App() {
             <div className="expertise-grid">
               {businessCategories.map((category) => (
                 <article className="expertise-card reveal" key={category.slug}>
-                  <div className="line-icon">
-                    <span />
-                    <i />
-                    <b />
-                  </div>
+                  <CategoryIllustration slug={category.slug} />
                   <h3>{category.title}</h3>
                   <p>{category.summary}</p>
                   <a

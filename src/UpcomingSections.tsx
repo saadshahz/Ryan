@@ -25,8 +25,8 @@ function Title({ eyebrow, children, centered = false }: { eyebrow: string; child
 }
 
 /**
- * Body of the page for an upcoming, preliminary-stage project (Ryan Dollars Layout): introduction,
- * highlights, location, the architect's draft layout plan, vision and the registration call to action.
+ * Body of the Ryan Dollars Layout page: introduction, highlights, location, layout plan,
+ * project vision and the registration call to action.
  * The hero, FAQ, related projects and closing banner are shared and rendered by ProjectDetailPage.
  * It reuses the Signature Farms styles (sf-*) and the Emerald masterplan / EOI styles.
  */
@@ -44,7 +44,9 @@ export default function UpcomingSections({ project, enquiryHref, enquiryLabel, s
               An Upcoming Address in <em>Kanakapura.</em>
             </Title>
             <p className="pd-overview-lead reveal">{project.description}</p>
-            <p className="body-copy reveal">{project.secondaryDescription}</p>
+            {project.secondaryDescription && (
+              <p className="body-copy reveal">{project.secondaryDescription}</p>
+            )}
             <div className="reveal">{share}</div>
           </div>
           <aside className="pd-specs reveal" aria-labelledby="pd-specs-title">
@@ -107,7 +109,7 @@ export default function UpcomingSections({ project, enquiryHref, enquiryLabel, s
               <ul className="sf-points reveal">
                 <li>{location.advantage}</li>
               </ul>
-              <p className="sf-note reveal">{location.note}</p>
+              {location.note && <p className="sf-note reveal">{location.note}</p>}
             </div>
             <div className="pd-location-action reveal">
               <a href={location.directionsUrl} target="_blank" rel="noreferrer" className="button golden-button">
@@ -118,21 +120,30 @@ export default function UpcomingSections({ project, enquiryHref, enquiryLabel, s
         </div>
       </section>
 
-      <section id="masterplan" className="section re-masterplan sf-layout">
+      <section className="section up-location-advantages">
         <div className="container">
-          <div className="re-masterplan-head">
-            <Title eyebrow="PRELIMINARY LAYOUT">
-              Proposed
-              <br />
-              <em>Layout Plan.</em>
-            </Title>
-            <p className="re-masterplan-note reveal">{layout.image.note}</p>
-          </div>
+          <Title eyebrow="LOCATION ADVANTAGES">KEY LOCATION ADVANTAGES</Title>
+          <ul className="up-location-advantages-grid">
+            {location.advantages.map(({ name, time }) => (
+              <li className="up-location-advantage" key={name}>
+                <span>{name}</span>
+                <strong>{time}</strong>
+              </li>
+            ))}
+          </ul>
+          <p className="up-location-advantages-note">
+            Drive times are approximate and may vary with traffic.
+          </p>
+        </div>
+      </section>
+
+      <section id="masterplan" className="section re-masterplan sf-layout up-layout-plan">
+        <div className="container">
           <button
             type="button"
             className="re-masterplan-image reveal"
             onClick={() => setLayoutOpen(true)}
-            aria-label={`View the ${project.name} draft layout plan larger`}
+            aria-label={`View the ${project.name} layout plan larger`}
           >
             <img src={layout.image.src} alt={layout.image.alt} loading="lazy" decoding="async" />
             <span>
@@ -149,14 +160,11 @@ export default function UpcomingSections({ project, enquiryHref, enquiryLabel, s
               <strong>{layout.disclaimer}</strong>
             </p>
           </div>
-          <p className="sf-note reveal">
-            Drawing title: “{layout.title}”. {layout.extent}.
-          </p>
           {layoutOpen && (
             <Lightbox
               images={[layout.image]}
               index={0}
-              title={`${project.name} · Draft Layout Plan`}
+              title={`${project.name} · Layout Plan`}
               onIndex={() => {}}
               onClose={() => setLayoutOpen(false)}
             />
@@ -197,7 +205,7 @@ export default function UpcomingSections({ project, enquiryHref, enquiryLabel, s
               {cta.heading[0]} <em>{cta.heading[1]}</em>
             </h2>
             <p>{cta.text}</p>
-            <p className="sf-cta-note">{cta.disclosure}</p>
+            {cta.disclosure && <p className="sf-cta-note">{cta.disclosure}</p>}
           </div>
           <div className="sf-cta-actions">
             <a href={enquiryHref} className="button golden-button">

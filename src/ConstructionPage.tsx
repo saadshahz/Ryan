@@ -11,8 +11,8 @@ const constructionImages = {
     "https://images.unsplash.com/photo-1770756248866-00b8b7c1dd75?auto=format&fit=crop&w=1300&q=88",
   residential:
     "https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=1100&q=86",
-  // Real Ryan Emerald Valley render (public/emerald/web/), used for the Plotted Development card.
-  plotted: `${import.meta.env.BASE_URL}emerald/web/aerial-view-cover-1200.jpg`,
+  // Ryan Emerald Valley aerial render, used for the Plotted Development card.
+  plotted: `${import.meta.env.BASE_URL}emerald/${encodeURI("WhatsApp Image 2026-12-03 at 7.12.49 AM (2).jpeg")}`,
   quality:
     "https://images.unsplash.com/photo-1496236436299-cde70e3587cf?auto=format&fit=crop&w=1300&q=88",
   closing:

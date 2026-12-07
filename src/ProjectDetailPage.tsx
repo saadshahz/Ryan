@@ -8,8 +8,11 @@ import {
   DoorOpen,
   Dumbbell,
   Expand,
+  BedDouble,
+  Flame,
   Flower2,
   Footprints,
+  Gamepad2,
   Gem,
   Info,
   Landmark,
@@ -25,6 +28,8 @@ import {
   Share2,
   Sofa,
   Trees,
+  Trophy,
+  Waves,
   type LucideIcon,
 } from "lucide-react";
 import { Arrow, PageFooter, PageHeader, RevealPage } from "./PageChrome";
@@ -61,6 +66,12 @@ const featureIcons: Record<FeatureIcon, LucideIcon> = {
   security: ShieldCheck,
   lighting: Lightbulb,
   walking: Footprints,
+  pool: Waves,
+  guestroom: BedDouble,
+  entertainment: Gamepad2,
+  firecamp: Flame,
+  badminton: Trophy,
+  farmhouse: Landmark,
 };
 
 const closingImage =
@@ -166,7 +177,63 @@ function FaqAccordion({ project }: { project: Project }) {
   );
 }
 
+/** Selectable plot sizes. The choice is carried into the enquiry form through the Register link. */
+function PlotDimensionSelector({ project, enquiryHref }: { project: Project; enquiryHref: string }) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const dimensions = project.plotDimensions ?? [];
+  return (
+    <>
+      <div className="re-dimension-grid reveal" role="radiogroup" aria-label="Plot dimensions">
+        {dimensions.map((dimension) => {
+          const numeric = /\d/.test(dimension);
+          const active = selected === dimension;
+          return (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={active}
+              className={`re-dimension-card ${active ? "is-selected" : ""}`}
+              key={dimension}
+              onClick={() => setSelected(dimension)}
+            >
+              <span>{active ? "SELECTED" : "RESIDENTIAL PLOT"}</span>
+              <strong>{dimension}</strong>
+              <small>{numeric ? "Dimensions in feet" : "Custom size on request"}</small>
+            </button>
+          );
+        })}
+      </div>
+      <p className="re-dimension-status" role="status" aria-live="polite">
+        {selected ? (
+          <>
+            Selected plot size: <strong>{selected}</strong>.{" "}
+            <a href={projectEnquiryPath(project, selected)}>Register your interest in this size</a>
+          </>
+        ) : (
+          <>
+            Select a plot size to include it in your enquiry.{" "}
+            <a href={enquiryHref}>Register your interest</a>
+          </>
+        )}
+      </p>
+    </>
+  );
+}
+
 function MapPreview({ project }: { project: Project }) {
+  if (project.address.embedUrl) {
+    return (
+      <div className="pd-map pd-map-live reveal">
+        <iframe
+          title={`Map showing the location of ${project.name}, ${project.location}`}
+          src={project.address.embedUrl}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
   return (
     <div className="pd-map reveal" role="img" aria-label="Illustrative location preview. Not an actual map.">
       <svg className="pd-map-art" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -529,15 +596,7 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                       Find the Space for <em>Your Vision.</em>
                     </h2>
                   </div>
-                  <div className="re-dimension-grid">
-                    {project.plotDimensions?.map((dimension) => (
-                      <article className="re-dimension-card reveal" key={dimension}>
-                        <span>RESIDENTIAL PLOT</span>
-                        <strong>{dimension}</strong>
-                        <small>Dimensions in feet</small>
-                      </article>
-                    ))}
-                  </div>
+                  <PlotDimensionSelector project={project} enquiryHref={enquiryHref} />
                 </div>
               </section>
 
@@ -562,7 +621,7 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                       type="button"
                       className="re-masterplan-image reveal"
                       onClick={() => setPlanOpen(true)}
-                      aria-label={`View the ${project.name} draft masterplan larger`}
+                      aria-label={`View the ${project.name} masterplan larger`}
                     >
                       <img
                         src={project.masterplan.src}
@@ -576,14 +635,14 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                     </button>
                     <p className="re-masterplan-full reveal">
                       <a href={project.masterplan.fullSrc} target="_blank" rel="noopener noreferrer">
-                        Open the full-resolution masterplan (PNG, 4 MB) <Arrow diagonal />
+                        Open the masterplan image in a new tab <Arrow diagonal />
                       </a>
                     </p>
                     {planOpen && (
                       <Lightbox
                         images={[project.masterplan]}
                         index={0}
-                        title={`${project.name} · Draft Masterplan`}
+                        title={`${project.name} · Masterplan`}
                         onIndex={() => {}}
                         onClose={() => setPlanOpen(false)}
                       />
@@ -716,9 +775,6 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                       Investment with <em>Confidence.</em>
                     </h2>
                   </div>
-                  <p className="re-pricing-disclaimer">
-                    Pricing and availability should be confirmed with the project sales team.
-                  </p>
                 </div>
                 <div className="re-pricing-card reveal">
                   <span>Starting Price</span>

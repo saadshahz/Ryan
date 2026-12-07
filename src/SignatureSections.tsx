@@ -3,6 +3,7 @@ import { Expand, FileText, Navigation } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Arrow } from "./PageChrome";
 import { Lightbox } from "./ProjectGallery";
+import PlotCategoryIllustration, { type PlotCategory } from "./PlotCategoryIllustration";
 import type { FeatureIcon, Project } from "./projectData";
 
 type Props = {
@@ -96,7 +97,6 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
               <li key={note}>{note}</li>
             ))}
           </ul>
-          <p className="sf-note reveal">{farm.highlightsNote}</p>
         </div>
       </section>
 
@@ -108,6 +108,9 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
           <div className="sf-category-grid">
             {farm.plotCategories.map((category, index) => (
               <article className="sf-category reveal" key={category.name}>
+                <div className="sf-category-visual">
+                  <PlotCategoryIllustration variant={(["premium", "luxury", "ultra"] as PlotCategory[])[index]} />
+                </div>
                 <span className="sf-category-mark" aria-hidden="true">
                   {"I".repeat(index + 1)}
                 </span>
@@ -177,7 +180,6 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
               </div>
             ))}
           </dl>
-          <p className="sf-note reveal">{farm.layout.footnote}</p>
           {layoutOpen && (
             <Lightbox
               images={[farm.layout.image]}
@@ -226,20 +228,6 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
                 </ul>
               </article>
             ))}
-            <article className="sf-facility reveal">
-              <h3>Further Facilities Stated by the Developer</h3>
-              <ul>
-                {clubhouse.additional.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
-
-          <div className="sf-caveats reveal">
-            {clubhouse.caveats.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
           </div>
 
           <h3 className="sf-subhead reveal">Clubhouse Architectural Drawings</h3>
@@ -275,9 +263,8 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
         <div className="container sf-plantation-grid">
           <div>
             <Title eyebrow="PLANTATION & ECO-FRIENDLY LIVING">
-              Farm Living, <em>Rooted in Nature.</em>
+              Each Villa Plot <em>Contains</em>
             </Title>
-            <p className="body-copy reveal">{farm.plantation.intro}</p>
           </div>
           <div>
             <ul className="sf-plant-list reveal">
@@ -285,7 +272,6 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="sf-note reveal">{farm.plantation.note}</p>
           </div>
         </div>
       </section>
@@ -293,12 +279,11 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
       <section id="infrastructure" className="section pd-features">
         <div className="container">
           <div className="pd-features-head">
-            <Title eyebrow="INFRASTRUCTURE & AMENITIES" centered>
+            <Title eyebrow="PROJECT AMENITIES" centered>
               Planned for Comfort, <em>Built for Peace of Mind.</em>
             </Title>
-            <p className="reveal">Project-wide infrastructure planned for the community.</p>
           </div>
-          <ul className="pd-feature-grid cols-3">
+          <ul className="pd-feature-grid cols-3 sf-amenity-grid">
             {farm.infrastructure.map((feature) => {
               const Icon = icons[feature.icon];
               return (
@@ -307,11 +292,11 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
                     <Icon aria-hidden="true" strokeWidth={1.25} />
                   </span>
                   <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
                 </li>
               );
             })}
           </ul>
+          <p className="sf-note centered reveal">All project amenities are proposed and planned, not completed.</p>
         </div>
       </section>
 
@@ -362,7 +347,7 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
           </div>
           <div className="sf-location-info">
             <div>
-              <h3>Connectivity (approximate, developer-supplied)</h3>
+              <h3>Connectivity (approximate)</h3>
               <ul className="sf-points reveal">
                 {location.connectivity.map((item) => (
                   <li key={item}>{item}</li>

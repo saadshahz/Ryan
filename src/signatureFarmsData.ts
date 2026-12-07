@@ -5,8 +5,7 @@ import type { Project } from "./projectData";
  * Brief" and the layout plan / renders supplied with it. Nothing here is invented:
  *  - facilities, villas and the clubhouse are PROPOSED, never presented as built;
  *  - no prices, plot sizes per category, approvals, RERA/BMRDA claims or bank partnerships are stated;
- *  - the 500-person function hall and "5-star-rated" guest rooms are developer statements still awaiting
- *    drawing / technical confirmation, and are worded that way.
+ *  - project facts below (extent, plot count, roads, function hall, amenities) are as confirmed by Ryan Group.
  * Assets live in public/signature/ (web-sized copies in public/signature/web/); the untouched originals
  * are in public/signatur/.
  */
@@ -19,10 +18,10 @@ export const signatureFarms: Project = {
   slug: "ryan-signature-farms",
   number: "02",
   name: "Ryan Signature Farms",
-  category: "Farm-Villa Plot Development",
-  projectType: "Eco-Friendly Farm-Villa Plotted Development",
+  category: "Farm Villa Plotted Development",
+  projectType: "Farm Villa Plotted Development",
   location: "Chakanahalli Village, Kanakapura Taluk",
-  status: "Enquiries Open",
+  status: "EOI Open",
   summary:
     "An eco-friendly farm-villa plotted development near Chakanahalli, Kanakapura, planned around farm plots, proposed villa homes, plantation and a central clubhouse.",
   description:
@@ -35,9 +34,10 @@ export const signatureFarms: Project = {
     alt: "Proposed clubhouse concept for Ryan Signature Farms, with a pergola, lawn and pool in daylight",
   },
   carouselImage: {
-    src: asset("web/clubhouse-03-day-1200.jpg"),
-    alt: "Proposed clubhouse concept for Ryan Signature Farms, with a pergola, lawn and pool in daylight",
+    src: asset("IMG_0734.png"),
+    alt: "Ryan Signature Farms logo with clubhouse illustration on a checkerboard background",
   },
+  carouselFit: "contain",
   galleryImages: [
     {
       src: asset("web/clubhouse-03-day-2400.jpg"),
@@ -73,7 +73,7 @@ export const signatureFarms: Project = {
     },
     {
       src: asset("web/layout-plan-2400.jpg"),
-      alt: "Proposed farm land layout plan of Ryan Signature Farms, showing plot numbers 1 to 37, internal roads and the land-use analysis",
+      alt: "Proposed farm land layout plan of Ryan Signature Farms, showing the farm villa plots and internal roads",
     },
     {
       src: asset("web/clubhouse-drawing-1.png"),
@@ -89,34 +89,34 @@ export const signatureFarms: Project = {
     },
     {
       src: asset("web/clubhouse-drawing-4.png"),
-      alt: "Clubhouse second-floor plan drawing: function hall, stage, pantry, rooms and toilets. The drawing labels 180 PAX; the intended capacity is still to be confirmed",
+      alt: "Clubhouse second-floor plan drawing: function hall, stage, pantry, rooms and toilets. ",
     },
   ],
   specifications: [
     ["Presented By", "Ryan Group"],
     ["Developed By", "Ryan SVSGM Buildtech"],
-    ["Project Type", "Eco-Friendly Farm-Villa Plotted Development"],
+    ["Project Type", "Farm Villa Plotted Development"],
     ["Location", "Chakanahalli Village, Kanakapura Taluk"],
-    ["Layout Extent", "6 Acres 8.75 Guntas (excluding 1 gunta A-kharab, as stated on the plan)"],
-    ["Plot Numbers", "1–37 shown in the supplied layout; final saleable inventory to be confirmed"],
-    ["Internal Roads", "40 ft wide (developer-stated)"],
+    ["Status", "EOI Open"],
+    ["Registration", "Available"],
+    ["Layout Extent", "6.8 Acres"],
+    ["Total Plots", "36 Farm Villa Plots"],
+    ["Internal Roads", "40 ft Wide"],
     ["Plot Categories", "Premium, Luxury and Ultra Luxury"],
-    ["Pricing", "Not yet finalised"],
-    ["Approvals", "Details to be confirmed"],
   ],
   features: [],
   isVerified: true,
-  badge: "Now Enquiring",
+  badge: "EOI Open",
   enquiryLabel: "Register Your Interest",
   imageNote:
-    "Renders and drawings are proposed concepts supplied by the developer. They are not completed or sanctioned buildings, and the layout plan is a proposed plan.",
+    "Renders and drawings are our proposed concepts. They are not completed or sanctioned buildings, and the layout plan is a proposed plan.",
   subtitle: "An Eco-Friendly Farm-Living Community.",
   presentedBy: "Ryan Group",
   developedBy: "Ryan SVSGM Buildtech",
   highlights: [
-    ["6 Acres 8.75 Guntas", "Layout Extent"],
-    ["1–37", "Plot Numbers in the Supplied Layout"],
-    ["40 ft", "Internal Roads (Developer-Stated)"],
+    ["6.8 Acres", "Layout Extent"],
+    ["36", "Farm Villa Plots"],
+    ["40 ft", "Wide Internal Roads"],
     ["3", "Plot Categories"],
   ],
   address: {
@@ -136,17 +136,17 @@ export const signatureFarms: Project = {
     {
       question: "How large is the layout?",
       answer:
-        "The proposed layout plan states a total extent of 6 acres 8.75 guntas (25,166.037 sq. m), excluding 1 gunta of A-kharab land.",
+        "The proposed layout has a total extent of 6.8 acres.",
     },
     {
       question: "How many plots are there?",
       answer:
-        "The supplied layout shows plot numbers 1 to 37. The final saleable plot inventory has not been confirmed, so please check current availability with the Ryan Group team.",
+        "The layout has 36 farm villa plots, with a starting plot size of approximately 5,500 sq. ft. Please check current availability with the Ryan Group team.",
     },
     {
       question: "What are the plot categories?",
       answer:
-        "The developer describes three categories: Premium (the smallest plots), Luxury (medium-sized plots, described as east-facing) and Ultra Luxury (the largest plots). Category-wise plot dimensions have not yet been published.",
+        "We describe three categories: Premium (the smallest plots), Luxury (medium-sized plots, described as east-facing) and Ultra Luxury (the largest plots). Category-wise plot dimensions have not yet been published.",
     },
     {
       question: "What is the proposed clubhouse?",
@@ -156,43 +156,39 @@ export const signatureFarms: Project = {
     {
       question: "How many people will the function hall hold?",
       answer:
-        "The developer states that the intended capacity of the rooftop banquet / function hall is 500 people. The current architectural drawing labels it 180 PAX, so the capacity will be confirmed once the drawing and the relevant technical and safety documentation are updated.",
+        "The second-floor function hall is planned for 500 PAX.",
     },
     {
       question: "What is the plantation plan?",
       answer:
-        "The developer plans 5 teak and 5 mahogany plants per villa plot, along with different varieties of fruit plants and landscaped garden areas. This is a planned feature with a long-term potential-yield concept, not a guaranteed return. Growth and value depend on species, local conditions, upkeep and applicable rules.",
+        "Each villa plot is planned to contain 5 teak plants, 5 mahogany plants, different varieties of fruit plants and landscaped garden areas.",
     },
     {
-      question: "What is the price of a plot?",
-      answer: "Pricing has not been finalised. Register your interest and the team will share details once they are confirmed.",
-    },
-    {
-      question: "Is the project approved or RERA registered?",
+      question: "Is EOI open, and is registration available?",
       answer:
-        "Project-specific approval and registration details have not been published on this page. Please ask the Ryan Group team for the current status and documents.",
+        "Yes. EOI is open and registration is available. Use the Register Your Interest form and the Ryan Group team will get back to you.",
     },
     {
       question: "Are bookings open, and is bank finance available?",
       answer:
-        "The developer states that bookings and immediate registration are open, subject to legal verification. The developer also states that bank-loan availability exists; the lender and plot eligibility are still to be confirmed.",
+        "We state that bookings and immediate registration are open, subject to legal verification. We also state that bank-loan availability exists; the lender and plot eligibility are still to be confirmed.",
     },
     {
       question: "How far is the project from the nearest town?",
       answer:
-        "The developer's approximate estimates are about 5 minutes from Kanakapura Main City, very close to Chakkanahalli town and about 2 minutes from Jawahar Navodaya Vidyalaya School and College. These are developer-supplied estimates, so please verify the routes.",
+        "Our approximate estimates are about 5 minutes from Kanakapura Main City, very close to Chakkanahalli town and about 2 minutes from Jawahar Navodaya Vidyalaya School and College. These are estimates, so please verify the routes.",
     },
   ],
   farm: {
     tagline: "An Eco-Friendly Farm-Living Community",
     slogan: "The Signature of Excellence.",
     highlightNotes: [
+      "EOI Open",
+      "Registration Available",
       "Proposed farm-villa lifestyle",
       "Planned plantation and landscaped spaces",
       "Proposed central clubhouse",
     ],
-    highlightsNote:
-      "Plot numbers 1–37 are those shown in the supplied layout. The final saleable plot inventory is still to be confirmed.",
     plotCategories: [
       {
         name: "Premium",
@@ -200,15 +196,15 @@ export const signatureFarms: Project = {
       },
       {
         name: "Luxury",
-        description: "Medium-sized plots, described by the developer as east-facing.",
+        description: "Medium-sized plots, described as east-facing, with a proposed luxury farmhouse concept.",
       },
       {
         name: "Ultra Luxury",
-        description: "The largest plots in the development.",
+        description: "The largest plots in the development, with a proposed private swimming pool concept.",
       },
     ],
     plotCategoriesNote:
-      "Plot dimensions, inventory and pricing for each category have not been finalised and will be shared by the Ryan Group team.",
+      "Plot dimensions and inventory for each category have not been finalised and will be shared by the Ryan Group team.",
     villa: {
       image: {
         src: asset("web/clubhouse-03-evening-2400.jpg"),
@@ -226,17 +222,15 @@ export const signatureFarms: Project = {
         src: asset("web/layout-plan-2400.jpg"),
         fullSrc: asset("web/layout-plan-full.png"),
         pdfSrc: asset("layout-plan.pdf"),
-        alt: "Proposed farm land layout plan of Ryan Signature Farms, showing plot numbers 1 to 37, internal roads, the land-use analysis and the existing road connection",
+        alt: "Proposed farm land layout plan of Ryan Signature Farms, showing the farm villa plots, internal roads and the existing road connection",
       },
       note: "Proposed layout plan · Subject to approval and change",
       facts: [
-        ["Layout extent", "6 Acres 8.75 Guntas"],
-        ["Farm plots", "81.78%"],
-        ["STP", "0.89%"],
-        ["Roads", "17.33%"],
+        ["Farm Plots", "36"],
+        ["Starting Size", "Approximately 5,500 sq. ft."],
+        ["Internal Roads", "40 ft"],
+        ["Layout Extent", "6.8 Acres"],
       ],
-      footnote:
-        "Figures as stated in the land-use analysis of the supplied proposed layout plan, which excludes 1 gunta of A-kharab land. Refer to the original drawing for boundaries, dimensions and survey references. The developer has identified Plot No. 17 as the proposed location for the farmhouse and clubhouse; final placement remains subject to architectural, site and statutory coordination.",
     },
     clubhouse: {
       intro:
@@ -270,7 +264,7 @@ export const signatureFarms: Project = {
         },
         {
           src: asset("web/clubhouse-drawing-4.png"),
-          alt: "Clubhouse second-floor plan: function hall, stage, pantry, rooms and toilets (drawing labels 180 PAX; intended capacity to be confirmed)",
+          alt: "Clubhouse second-floor plan: function hall, stage, pantry, rooms and toilets",
         },
       ],
       outdoor: [
@@ -280,7 +274,7 @@ export const signatureFarms: Project = {
         "Fire-camp area",
         "Gazebo",
         "Landscaped outdoor spaces",
-        "Signature landscape gardens",
+        "Signature Landscape Garden",
       ],
       levels: [
         {
@@ -299,39 +293,32 @@ export const signatureFarms: Project = {
         },
         {
           title: "Second Floor",
-          items: ["Function hall", "Stage", "Pantry", "Additional rooms and toilets"],
+          items: ["Function Hall – 500 PAX", "Stage", "Pantry", "Additional rooms and toilets"],
         },
-      ],
-      additional: [
-        "Rooftop banquet / function hall",
-        "Guest accommodation",
-        "Snooker",
-        "Table tennis and board games",
-        "Dining and kitchen facilities",
-      ],
-      caveats: [
-        "The developer states an intended capacity of 500 people for the rooftop function hall. The current supplied drawing labels it 180 PAX, so 500 is not yet a verified or approved capacity. It will be confirmed once the drawing and the relevant technical and safety documentation are updated.",
-        "The developer describes the guest rooms as being planned to a five-star-rated standard. This is an intention only and has not been confirmed.",
       ],
     },
     plantation: {
-      intro:
-        "Nature is part of the plan. Each villa plot is intended to carry its own plantation, with landscaped garden areas alongside.",
       items: [
         "5 teak plants per villa plot",
         "5 mahogany plants per villa plot",
         "Different varieties of fruit plants",
         "Landscaped garden areas",
       ],
-      note: "Teak and mahogany are planned plantation features with a long-term potential-yield concept. They are not a guaranteed financial return: growth, survival, maintenance, harvest permissions and market value depend on species, local conditions, upkeep and applicable rules.",
     },
     infrastructure: [
-      { icon: "cctv", title: "CCTV Surveillance", description: "Surveillance planned across the development." },
-      { icon: "security", title: "24×7 Security", description: "Round-the-clock security planned for the community." },
-      { icon: "entrance", title: "Grand Entrance Arch", description: "A sculptural gateway planned as the project's entrance." },
-      { icon: "lighting", title: "Street Lighting", description: "Street lighting planned along the internal roads." },
-      { icon: "walking", title: "Walking Path", description: "A walking path planned within the development." },
-      { icon: "roads", title: "40 ft Internal Roads", description: "Internal roads stated by the developer to be 40 ft wide." },
+      // Descriptions are intentionally empty: the amenity cards show the title only.
+      { icon: "pool", title: "Infinity Swimming Pool", description: "" },
+      { icon: "guestroom", title: "5-Star Guest Room", description: "" },
+      { icon: "entertainment", title: "Indoor Entertainment Facility", description: "" },
+      { icon: "firecamp", title: "Fire Camp and Gazebo", description: "" },
+      { icon: "badminton", title: "Badminton Court", description: "" },
+      { icon: "farmhouse", title: "Luxury Farmhouse", description: "" },
+      { icon: "cctv", title: "CCTV Surveillance", description: "" },
+      { icon: "security", title: "24×7 Security", description: "" },
+      { icon: "entrance", title: "Grand Entrance Arch", description: "" },
+      { icon: "lighting", title: "Street Lighting", description: "" },
+      { icon: "walking", title: "Walking Path", description: "" },
+      { icon: "roads", title: "40 ft Wide Internal Roads", description: "" },
     ],
     entrance: {
       intro:
@@ -359,14 +346,14 @@ export const signatureFarms: Project = {
         "Very close to Chakkanahalli town",
         "Approximately 2 minutes from Jawahar Navodaya Vidyalaya School and College",
       ],
-      note: "Travel times are approximate estimates supplied by the developer. Please verify routes before you travel.",
+      note: "Travel times are our approximate estimates. Please verify routes before you travel.",
     },
     cta: {
       kicker: "REGISTER YOUR INTEREST",
       heading: ["Your Farm-Living Chapter", "Starts Here."],
       text: "Share your details and the Ryan Group team will get back to you about plots, plans and the project.",
       disclosure:
-        "Pricing has not been finalised. Bookings and registration are stated by the developer to be open, subject to legal verification. Availability and documents are to be confirmed with the team.",
+        "EOI is open and registration is available; we state that bookings are open, subject to legal verification. Availability and documents are to be confirmed with the team.",
     },
   },
 };

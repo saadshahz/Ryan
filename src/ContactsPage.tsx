@@ -281,7 +281,7 @@ function ContactsPage() {
               <div className="cp-enquiry-shell reveal">
                 <aside
                   className="cp-enquiry-visual"
-                  style={{ backgroundImage: `url(${images.enquiry})` }}
+                  style={{ backgroundImage: `url("${import.meta.env.BASE_URL}enquiry-back.jpg")` }}
                 >
                   <div className="cp-enquiry-overlay" />
                   <div className="cp-enquiry-visual-copy">

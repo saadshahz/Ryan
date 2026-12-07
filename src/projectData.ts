@@ -8,7 +8,7 @@ import { dollarsLayout } from "./dollarsLayoutData";
  * routes redirect to /projects (see retiredProjectSlugs) and the data is still in git history.
  *
  * Ryan Emerald Valley (isVerified) uses project information supplied by Ryan Group and its own
- * renders and draft masterplan from public/emerald/.
+ * renders and replacement masterplan from public/emerald/.
  *
  * Ryan Signature Farms (isVerified, farm) is built from the developer's marketing brief; its content lives in
  * signatureFarmsData.ts and its assets in public/signature/.
@@ -46,7 +46,13 @@ export type FeatureIcon =
   | "roads"
   | "security"
   | "lighting"
-  | "walking";
+  | "walking"
+  | "pool"
+  | "guestroom"
+  | "entertainment"
+  | "firecamp"
+  | "badminton"
+  | "farmhouse";
 
 export type ProjectFeature = { icon: FeatureIcon; title: string; description: string };
 export type ProjectFaq = { question: string; answer: string };
@@ -57,7 +63,6 @@ export type FarmContent = {
   slogan: string;
   /** Short chips under the numeric highlights. */
   highlightNotes: string[];
-  highlightsNote: string;
   plotCategories: { name: string; description: string }[];
   plotCategoriesNote: string;
   villa: { image: ProjectImage; badge: string; points: string[]; note: string };
@@ -65,7 +70,6 @@ export type FarmContent = {
     image: ProjectImage & { fullSrc: string; pdfSrc: string };
     note: string;
     facts: [label: string, value: string][];
-    footnote: string;
   };
   clubhouse: {
     intro: string;
@@ -73,10 +77,8 @@ export type FarmContent = {
     drawings: ProjectImage[];
     outdoor: string[];
     levels: { title: string; items: string[] }[];
-    additional: string[];
-    caveats: string[];
   };
-  plantation: { intro: string; items: string[]; note: string };
+  plantation: { items: string[] };
   infrastructure: ProjectFeature[];
   entrance: { intro: string; elements: string[]; note: string };
   location: {
@@ -91,7 +93,7 @@ export type FarmContent = {
   cta: { kicker: string; heading: [string, string]; text: string; disclosure: string };
 };
 
-/** Page content for an upcoming, preliminary-stage project (see UpcomingSections.tsx). */
+/** Additional page content for Ryan Dollars Layout (see UpcomingSections.tsx). */
 export type UpcomingContent = {
   chips: string[];
   statusNote: string;
@@ -99,14 +101,13 @@ export type UpcomingContent = {
     heading: string;
     address: string;
     advantage: string;
+    advantages: { name: string; time: string }[];
     embedUrl: string;
     directionsUrl: string;
     note: string;
   };
   layout: {
-    image: ProjectImage & { fullSrc: string; note: string };
-    title: string;
-    extent: string;
+    image: ProjectImage & { fullSrc: string };
     disclaimer: string;
   };
   vision: { intro: string; indicated: string[]; pending: string[] };
@@ -129,6 +130,8 @@ export type Project = {
   cardImage: ProjectImage;
   /** Main image in the projects carousel. Defaults to the first gallery image. */
   carouselImage?: ProjectImage;
+  /** "contain" for carousel artwork that should remain fully visible. */
+  carouselFit?: "contain";
   galleryImages: ProjectImage[];
   specifications: [label: string, value: string][];
   features: ProjectFeature[];
@@ -160,6 +163,8 @@ export type Project = {
     lines: string[];
     /** Only set once a verified address exists; enables "Get Directions". */
     mapsUrl?: string;
+    /** Google Maps embed for the live map on the detail page; the illustrative preview shows without it. */
+    embedUrl?: string;
   };
   faqs: ProjectFaq[];
   /** Present only for Ryan Signature Farms; switches the detail page to the farm-villa layout. */
@@ -170,6 +175,12 @@ export type Project = {
   cardFit?: "contain";
 };
 
+/**
+ * RERA registration number for Ryan Emerald Valley. NOT YET SUPPLIED by the client: leave empty until
+ * the exact number is confirmed (the specifications list then shows it as awaiting confirmation).
+ */
+const EMERALD_RERA_NUMBER = "";
+
 /** Ryan Emerald Valley assets live in public/emerald/ (web-sized copies in public/emerald/web/). */
 const emeraldAsset = (file: string) => `${import.meta.env.BASE_URL}emerald/${encodeURI(file)}`;
 
@@ -178,29 +189,29 @@ export const projects: Project[] = [
     slug: "ryan-emerald-valley",
     number: "03",
     name: "Ryan Emerald Valley",
-    category: "Villa Plot Development",
-    projectType: "Residential Villa Plot Development",
-    location: "Near Sathanuru Bus Stop, Kanakapura",
-    status: "EOI Collection Open",
+    category: "Residential Plot",
+    projectType: "Residential Plot",
+    location: "Sathanur, Karnataka 562126",
+    status: "Open for EOI",
     summary:
-      "A thoughtfully planned 9.25-acre villa plot development offering 151 premium residential plots in Kanakapura.",
+      "A thoughtfully planned 9.25-acre residential plot development offering 151 premium residential plots in Sathanur, Karnataka.",
     description:
-      "Ryan Emerald Valley is an exclusive residential villa plot development presented by Ryan Group and developed by Ryan Buildtech. Spread across 9.25 acres, the development features 151 premium residential villa plots, offering an opportunity to build a dream home in a thoughtfully planned residential environment.",
+      "Ryan Emerald Valley is an exclusive residential plot development presented by Ryan Group and developed by Ryan Buildtech. Spread across 9.25 acres, the development features 151 premium residential plots, offering an opportunity to build a dream home in a thoughtfully planned residential environment.",
     secondaryDescription:
-      "Located near Sathanuru Bus Stop, Kanakapura, the project combines comfortable living, planned infrastructure, and investment potential. Every detail is conceived to support a balanced residential community.",
-    heroImage: emeraldAsset("web/entrance-arch-cover-2400.jpg"),
+      "Located at Sathanur, Karnataka 562126, the project combines comfortable living, planned infrastructure, and investment potential. Every detail is conceived to support a balanced residential community.",
+    heroImage: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (1).jpeg"),
     cardImage: {
-      src: emeraldAsset("web/entrance-arch-cover-1200.jpg"),
+      src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (1).jpeg"),
       alt: "Artist’s impression of the Ryan Emerald Valley entrance arch",
     },
     galleryImages: [
       {
-        src: emeraldAsset("web/entrance-arch-2400.jpg"),
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (1).jpeg"),
         alt: "Artist’s impression of the grand entrance arch at Ryan Emerald Valley, with the gated entry road and security cabin",
       },
       {
-        src: emeraldAsset("web/aerial-view-2400.jpg"),
-        alt: "Artist’s impression of an aerial view of Ryan Emerald Valley, showing the numbered villa plots, internal roads and landscaped parks",
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (2).jpeg"),
+        alt: "Artist’s impression of an aerial view of Ryan Emerald Valley, showing the numbered plots, internal roads and landscaped parks",
       },
       {
         src: emeraldAsset("web/aerial-view-cover-1200.jpg"),
@@ -226,21 +237,110 @@ export const projects: Project[] = [
         },
       },
       {
-        src: emeraldAsset("web/masterplan-draft-1800.jpg"),
-        alt: "Draft masterplan of Ryan Emerald Valley, showing the plot layout, roads, parks and amenity zones",
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.51 AM.jpeg"),
+        alt: "Ryan Emerald Valley project masterplan showing plot layout, roads, parks and amenity zones",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.45 AM.jpeg"),
+        alt: "Artist’s impression of a landscaped play area and garden pathways",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.46 AM (1).jpeg"),
+        alt: "Artist’s impression of a landscaped water feature and pedestrian bridge in a garden setting",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.46 AM.jpeg"),
+        alt: "Artist’s impression of a clubhouse and landscaped grounds beside a water feature",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.47 AM (1).jpeg"),
+        alt: "Artist’s impression of landscaped villa plots and a garden pathway",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.47 AM.jpeg"),
+        alt: "Artist’s impression of landscaped community gardens and outdoor recreation areas",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.48 AM (1).jpeg"),
+        alt: "Artist’s impression of an outdoor dining pavilion surrounded by gardens",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.48 AM.jpeg"),
+        alt: "Artist’s impression of a clubhouse set among landscaped grounds",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.50 AM (1).jpeg"),
+        alt: "Artist’s impression of a landscaped outdoor dining area",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.50 AM.jpeg"),
+        alt: "Artist’s impression of a contemporary villa entrance framed by gardens",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.51 AM (1).jpeg"),
+        alt: "Artist’s impression of a landscaped recreation lawn and pavilion",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.52 AM (1).jpeg"),
+        alt: "Artist’s impression of a contemporary villa and swimming pool",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.52 AM.jpeg"),
+        alt: "Artist’s impression of a landscaped children’s play area",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.53 AM (1).jpeg"),
+        alt: "Artist’s impression of the Ryan Emerald Valley entrance arch amid trees",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.53 AM.jpeg"),
+        alt: "Artist’s impression of a contemporary villa exterior with garden landscaping",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.54 AM (1).jpeg"),
+        alt: "Artist’s impression of a modern villa beside a landscaped swimming pool",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.54 AM (2).jpeg"),
+        alt: "Artist’s impression of a wide, tree-lined internal road",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.54 AM.jpeg"),
+        alt: "Artist’s impression of a landscaped courtyard with a water feature",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.55 AM (1).jpeg"),
+        alt: "Artist’s impression of a garden pavilion and landscaped lawn",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.55 AM.jpeg"),
+        alt: "Artist’s impression of a gazebo within landscaped gardens",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.56 AM (1).jpeg"),
+        alt: "Artist’s impression of an indoor lounge with contemporary seating",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.56 AM (2).jpeg"),
+        alt: "Artist’s impression of a landscaped garden pavilion and seating area",
+      },
+      {
+        src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.56 AM.jpeg"),
+        alt: "Artist’s impression of an indoor games and entertainment room",
       },
     ],
     specifications: [
       ["Presented By", "Ryan Group"],
       ["Developed By", "Ryan Buildtech"],
-      ["Project Type", "Premium Residential Villa Plot Development"],
-      ["Location", "Near Sathanuru Bus Stop, Kanakapura"],
+      ["Project Type", "Residential Plot"],
+      ["Location", "Sathanur, Karnataka 562126"],
       ["Total Area", "9.25 Acres"],
       ["Total Plots", "151 Premium Residential Plots"],
-      ["Plot Dimensions", "30 × 40, 30 × 50, 60 × 40"],
+      ["Plot Dimensions", "30 × 40, 30 × 45, 30 × 50, 40 × 60, Odd Size"],
       ["Launch Price", "From ₹2,850 per sq. ft."],
       ["Approvals", "BMRDA & RERA Approved"],
-      ["Current Status", "EOI Collection Open"],
+      ["RERA Registration No.", EMERALD_RERA_NUMBER || "Awaiting confirmation"],
+      ["Current Status", "Open for EOI"],
     ],
     features: [
       { icon: "landscape", title: "Beautifully Landscaped Parks & Gardens", description: "Landscaped green spaces for everyday recreation and relaxation." },
@@ -254,44 +354,46 @@ export const projects: Project[] = [
       { icon: "security", title: "24/7 Security", description: "Round-the-clock security for residents." },
     ],
     carouselImage: {
-      src: emeraldAsset("web/entrance-arch-cover-1200.jpg"),
-      alt: "Artist’s impression of the grand entrance arch at Ryan Emerald Valley",
+      src: emeraldAsset("IMG_0549.PNG"),
+      alt: "Ryan Emerald Valley project title artwork",
     },
     isVerified: true,
     badge: "EOI Open",
     enquiryLabel: "Register Your Interest",
-    imageNote: "Images are artist’s impressions and the masterplan is a draft, for representation only.",
+    imageNote: "Project images are artist’s impressions. The masterplan is shown as supplied; its approval status has not been confirmed.",
     subtitle: "A New Address for a Better Tomorrow.",
     presentedBy: "Ryan Group",
     developedBy: "Ryan Buildtech",
     highlights: [
       ["9.25 Acres", "Total Development Area"],
       ["151", "Premium Residential Plots"],
-      ["3", "Plot Dimension Options"],
+      ["5", "Plot Dimension Options"],
       ["₹2,850", "Starting Price per Sq. Ft."],
     ],
-    plotDimensions: ["30 × 40", "30 × 50", "60 × 40"],
+    plotDimensions: ["30 × 40", "30 × 45", "30 × 50", "40 × 60", "Odd Size"],
     masterplan: {
-      src: emeraldAsset("web/masterplan-draft-3600.jpg"),
-      fullSrc: emeraldAsset("01.Masterplan_DRAFT_18.11.2025.png"),
-      alt: "Draft masterplan of Ryan Emerald Valley, showing the plot layout, internal roads, parks, civic amenity area and amenity zones, with a legend and plot categories",
-      note: "Draft masterplan dated 18.11.2025 · Subject to change",
+      src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.51 AM.jpeg"),
+      fullSrc: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.51 AM.jpeg"),
+      alt: "Ryan Emerald Valley project masterplan showing plot layout, internal roads, parks, civic amenity area and amenity zones",
+      note: "Project masterplan · Approval status not specified",
     },
     pricing: {
       startingPrice: "₹2,850 per sq. ft. onwards",
       approvals: ["BMRDA Approved", "RERA Approved"],
     },
     address: {
-      lines: ["Near Sathanuru Bus Stop", "Kanakapura"],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sathanuru+Bus+Stop%2C+Kanakapura%2C+Karnataka",
+      lines: ["Ryan Emerald Valley", "Sathanur, Karnataka 562126"],
+      // Client-provided Google Maps location (authoritative reference for this project only).
+      mapsUrl: "https://www.google.com/maps?q=F825+PG+Ryan+emerald+valley,+Sathanur,+Karnataka+562126&ftid=0x3baef900724d272f:0xb3b5498097827c82",
+      embedUrl: "https://www.google.com/maps?q=F825+PG+Ryan+emerald+valley,+Sathanur,+Karnataka+562126&output=embed",
     },
     faqs: [
-      { question: "Where is Ryan Emerald Valley located?", answer: "Ryan Emerald Valley is located near Sathanuru Bus Stop in Kanakapura." },
+      { question: "Where is Ryan Emerald Valley located?", answer: "Ryan Emerald Valley is located at Sathanur, Karnataka 562126." },
       { question: "Who is developing the project?", answer: "Ryan Emerald Valley is presented by Ryan Group and developed by Ryan Buildtech." },
       { question: "How large is the development?", answer: "The development spans 9.25 acres." },
       { question: "How many residential plots are available in the project?", answer: "The project comprises 151 premium residential plots." },
-      { question: "What plot dimensions are offered?", answer: "The available plot dimension options are 30 × 40, 30 × 50, and 60 × 40." },
-      { question: "What is the starting price?", answer: "The launch price starts from ₹2,850 per sq. ft. onwards. Please confirm current pricing and availability with the project sales team." },
+      { question: "What plot dimensions are offered?", answer: "The plot dimension options are 30 × 40, 30 × 45, 30 × 50, 40 × 60 and Odd Size." },
+      { question: "What is the starting price?", answer: "The launch price starts from ₹2,850 per sq. ft. onwards." },
       { question: "What approvals does the project have?", answer: "The project is BMRDA and RERA approved." },
       { question: "Is EOI collection currently open?", answer: "Yes. Expression of Interest (EOI) collection is currently open. Use the Register Your Interest form to receive priority updates on plot availability, pricing and project details." },
     ],
@@ -306,7 +408,9 @@ export const retiredProjectSlugs = ["ryan-heights", "ryan-grand-residency"];
 export const projectPath = (slug: string) => `/projects/${slug}`;
 
 /** Contact page enquiry form with this project preselected. */
-export const projectEnquiryPath = (project: Project) =>
-  `/contacts?project=${encodeURIComponent(project.slug)}#enquiry-form`;
+export const projectEnquiryPath = (project: Project, plotSize?: string) =>
+  `/contacts?project=${encodeURIComponent(project.slug)}${
+    plotSize ? `&plot=${encodeURIComponent(plotSize)}` : ""
+  }#enquiry-form`;
 
 export const findProject = (slug: string) => projects.find((project) => project.slug === slug);

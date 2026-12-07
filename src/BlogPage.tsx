@@ -1,26 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect } from "react";
 import { Arrow, PageFooter, PageHeader, RevealPage } from "./PageChrome";
 import {
-  articles,
   blogPath,
   featuredArticle,
   formatDate,
   readingTime,
   type Article,
 } from "./blogData";
-
-const PAGE_SIZE = 8;
-const ALL = "all";
-
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const categorySlug = (category: string) =>
-  category
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 /** Sets the document title and meta description for the current page. */
 export function usePageMeta(title: string, description: string) {
@@ -62,89 +48,11 @@ export function ArticleCard({ article, index = 0 }: { article: Article; index?: 
   );
 }
 
-function readQuery(categories: string[]) {
-  const params = new URLSearchParams(window.location.search);
-  const category = params.get("category") ?? ALL;
-  const page = Number.parseInt(params.get("page") ?? "1", 10);
-  return {
-    category: category === ALL || categories.includes(category) ? category : ALL,
-    page: Number.isFinite(page) && page > 0 ? page : 1,
-  };
-}
-
 function BlogPage() {
   usePageMeta(
     "Ryan Group Blog | Architecture, Construction & Insights",
     "Insights and perspectives from Ryan Group on architecture, construction, real estate and design: ideas behind spaces built for enduring value.",
   );
-
-  const listing = useMemo(() => articles.filter((item) => item.slug !== featuredArticle.slug), []);
-  const categories = useMemo(
-    () => [...new Set(listing.map((item) => item.category))],
-    [listing],
-  );
-  const categorySlugs = useMemo(() => categories.map(categorySlug), [categories]);
-
-  const [initial] = useState(() => readQuery(categorySlugs));
-  const [category, setCategory] = useState(initial.category);
-  const [page, setPage] = useState(initial.page);
-  const listingRef = useRef<HTMLDivElement>(null);
-  const shouldScroll = useRef(false);
-
-  const filtered = useMemo(
-    () =>
-      category === ALL ? listing : listing.filter((item) => categorySlug(item.category) === category),
-    [category, listing],
-  );
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount);
-  const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const activeLabel =
-    category === ALL ? "All Articles" : categories[categorySlugs.indexOf(category)] ?? "All Articles";
-
-  // Keep the URL shareable (?category=…&page=…) without adding history entries.
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (category !== ALL) params.set("category", category);
-    if (currentPage > 1) params.set("page", String(currentPage));
-    const query = params.toString();
-    window.history.replaceState(
-      null,
-      "",
-      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
-    );
-  }, [category, currentPage]);
-
-  // After a page change, bring the top of the article grid into view.
-  useEffect(() => {
-    if (!shouldScroll.current) return;
-    shouldScroll.current = false;
-    listingRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
-    });
-  }, [currentPage]);
-
-  const goToPage = (next: number) => {
-    const target = Math.max(1, Math.min(pageCount, next));
-    if (target === currentPage) return;
-    shouldScroll.current = true;
-    setPage(target);
-  };
-
-  const chooseCategory = (next: string) => {
-    setCategory(next);
-    setPage(1);
-  };
-
-  const filters = [
-    { slug: ALL, label: "All Articles", count: listing.length },
-    ...categories.map((label, index) => ({
-      slug: categorySlugs[index],
-      label,
-      count: listing.filter((item) => item.category === label).length,
-    })),
-  ];
 
   return (
     <RevealPage>
@@ -201,112 +109,6 @@ function BlogPage() {
                   </div>
                 </article>
               </div>
-            </div>
-          </section>
-
-          <section className="bl-listing" aria-labelledby="bl-listing-title">
-            <div className="container">
-              <div className="bl-listing-head" ref={listingRef}>
-                <div className="section-title reveal">
-                  <div className="eyebrow">
-                    <span />
-                    LATEST ARTICLES
-                  </div>
-                  <h2 id="bl-listing-title">
-                    From the <em>Journal</em>
-                  </h2>
-                </div>
-                <div
-                  className="bl-filters reveal"
-                  role="group"
-                  aria-label="Filter articles by category"
-                >
-                  {filters.map((filter) => (
-                    <button
-                      key={filter.slug}
-                      type="button"
-                      className={filter.slug === category ? "is-active" : undefined}
-                      aria-pressed={filter.slug === category}
-                      onClick={() => chooseCategory(filter.slug)}
-                    >
-                      {filter.label}
-                      <span className="bl-filter-count" aria-hidden="true">
-                        {filter.count}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <p className="sr-only" aria-live="polite">
-                {filtered.length === 0
-                  ? `No articles in ${activeLabel}.`
-                  : `Showing ${activeLabel}, page ${currentPage} of ${pageCount}.`}
-              </p>
-
-              {visible.length > 0 ? (
-                <div className="bl-grid" key={`${category}-${currentPage}`}>
-                  {visible.map((item, index) => (
-                    <ArticleCard key={item.slug} article={item} index={index} />
-                  ))}
-                </div>
-              ) : (
-                <div className="bl-empty">
-                  <span aria-hidden="true" />
-                  <h3>No articles in this category yet.</h3>
-                  <p>New insights are added regularly. Explore the full journal in the meantime.</p>
-                  <button type="button" className="pd-line-button" onClick={() => chooseCategory(ALL)}>
-                    View All Articles <Arrow />
-                  </button>
-                </div>
-              )}
-
-              {pageCount > 1 && (
-                <nav className="bl-pagination" aria-label="Article pages">
-                  <button
-                    type="button"
-                    className="bl-page-step"
-                    onClick={() => goToPage(currentPage - 1)}
-                    disabled={currentPage === 1}
-                  >
-                    <span className="bl-page-arrow" aria-hidden="true">
-                      ←
-                    </span>
-                    Previous
-                  </button>
-                  <ol>
-                    {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
-                      <li key={number}>
-                        <button
-                          type="button"
-                          className={number === currentPage ? "is-active" : undefined}
-                          aria-current={number === currentPage ? "page" : undefined}
-                          aria-label={`Page ${number}`}
-                          onClick={() => goToPage(number)}
-                        >
-                          {number}
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
-                  <button
-                    type="button"
-                    className="bl-page-step"
-                    onClick={() => goToPage(currentPage + 1)}
-                    disabled={currentPage === pageCount}
-                  >
-                    Next
-                    <span className="bl-page-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </button>
-                </nav>
-              )}
-
-              <p className="bl-note">
-                Articles shown are illustrative presentation content, not published Ryan Group
-                writing.
-              </p>
             </div>
           </section>
 

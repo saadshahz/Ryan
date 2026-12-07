@@ -8,6 +8,13 @@
 export const site = {
   name: "Ryan Group",
 
+  /**
+   * Official Ryan Group tagline, shown beside the hero logo when set. NOT YET SUPPLIED: the logo
+   * artwork contains no tagline and none exists in the project content, so none is invented here.
+   * Paste the approved wording between the quotes and it appears in the homepage hero.
+   */
+  tagline: "",
+
   /** Official sales email (also receives the enquiry form's email draft). */
   email: "sales@ryanventures.in",
 

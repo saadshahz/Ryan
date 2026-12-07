@@ -145,7 +145,7 @@ function ProjectsPage() {
               {[
                 ["3", "Featured Projects"],
                 ["3", "Plotted Developments"],
-                ["1", "Now Open for EOI"],
+                ["2", "Now Open for EOI"],
               ].map(([number, label]) => (
                 <div className="portfolio-metric reveal" key={label}>
                   <strong>{number}</strong>

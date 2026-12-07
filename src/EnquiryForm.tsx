@@ -58,10 +58,12 @@ function validate(values: Values): Errors {
   if (!values.email.trim()) errors.email = "Please enter your email address.";
   else if (!EMAIL_PATTERN.test(values.email.trim()))
     errors.email = "Please enter a valid email address, e.g. name@company.com.";
-  if (values.phone.trim()) {
+  if (!values.phone.trim()) errors.phone = "Please enter your phone number.";
+  else {
+    // Accepts local and international formats: digits with an optional leading +, spaces, dots, dashes, brackets.
     const digits = values.phone.replace(/\D/g, "");
-    if (!/^[+\d\s().-]+$/.test(values.phone.trim()) || digits.length < 7 || digits.length > 15)
-      errors.phone = "Please enter a valid phone number, or leave this blank.";
+    if (!/^\+?[\d\s().-]+$/.test(values.phone.trim()) || digits.length < 7 || digits.length > 15)
+      errors.phone = "Please enter a valid phone number, e.g. +91 98765 43210.";
   }
   if (!values.topic) errors.topic = "Please choose what you would like to discuss.";
   return errors;
@@ -121,8 +123,18 @@ type Props = {
  * project page currently open (the enquiry popup).
  */
 function initialValues(): Values {
-  const fromQuery = findProject(new URLSearchParams(window.location.search).get("project") ?? "");
-  if (fromQuery) return { ...emptyValues, topic: "Existing Project Inquiry", project: fromQuery.slug };
+  const query = new URLSearchParams(window.location.search);
+  const fromQuery = findProject(query.get("project") ?? "");
+  if (fromQuery) {
+    // A plot size chosen on the project page (?plot=30 × 40) is carried into the details.
+    const plot = (query.get("plot") ?? "").trim().slice(0, 30);
+    return {
+      ...emptyValues,
+      topic: "Existing Project Inquiry",
+      project: fromQuery.slug,
+      details: plot ? `Preferred plot size: ${plot}${/\d/.test(plot) ? " ft" : ""}` : "",
+    };
+  }
   const pageSlug = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
   const fromPage = pageSlug ? findProject(pageSlug) : undefined;
   return fromPage ? { ...emptyValues, project: fromPage.slug } : emptyValues;
@@ -191,7 +203,7 @@ function EnquiryForm({ idPrefix = "cp", showHead = true, ref }: Props) {
     const body = [
       `Name: ${values.name.trim()}`,
       `Email: ${values.email.trim()}`,
-      `Phone: ${values.phone.trim() || "Not provided"}`,
+      `Phone: ${values.phone.trim()}`,
       `Topic: ${values.topic}`,
       `Project of interest: ${findProject(values.project)?.name ?? "Not specified"}`,
       `Project location: ${values.location.trim() || "Not provided"}`,
@@ -283,12 +295,15 @@ function EnquiryForm({ idPrefix = "cp", showHead = true, ref }: Props) {
             aria-required="true"
           />
         </Field>
-        <Field id={fieldId("phone")} label="Phone Number" error={showError("phone")}>
+        <Field id={fieldId("phone")} label="Phone Number" required error={showError("phone")}>
           <input
             {...inputProps("phone")}
             type="tel"
             autoComplete="tel"
+            inputMode="tel"
             placeholder="Enter your phone number"
+            required
+            aria-required="true"
           />
         </Field>
       </div>

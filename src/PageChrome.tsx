@@ -22,17 +22,13 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-/**
- * The official Ryan Group logo (public/logo.PNG: gold artwork on a transparent background, 559 x 446).
- * Shared by the header (desktop and mobile) and the footer; the header logo links to the homepage.
- * The file name is case-sensitive on Vercel: keep "logo.PNG" exactly.
- */
+/** Official transparent Ryan Group logo shared by the header and footer. */
 export const LOGO_SRC = `${import.meta.env.BASE_URL}logo.PNG`;
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Ryan Group Home">
-      <img src={LOGO_SRC} alt="Ryan Group" width={559} height={446} decoding="async" />
+      <img src={LOGO_SRC} alt="Ryan Group" width={1953} height={553} decoding="async" />
     </a>
   );
 }
@@ -202,7 +198,7 @@ export function PageFooter({ topId }: { topId: string }) {
             </a>
           </div>
         </div>
-        <div className="footer-column">
+        <div className="footer-column footer-quick-links">
           <h3>Quick Links</h3>
           {navigation.map(([label, href]) => (
             <a key={href} href={href}>
