@@ -161,6 +161,7 @@ export type Project = {
   };
   address: {
     lines: string[];
+    connectivity?: string[];
     /** Only set once a verified address exists; enables "Get Directions". */
     mapsUrl?: string;
     /** Google Maps embed for the live map on the detail page; the illustrative preview shows without it. */
@@ -175,11 +176,7 @@ export type Project = {
   cardFit?: "contain";
 };
 
-/**
- * RERA registration number for Ryan Emerald Valley. NOT YET SUPPLIED by the client: leave empty until
- * the exact number is confirmed (the specifications list then shows it as awaiting confirmation).
- */
-const EMERALD_RERA_NUMBER = "";
+const EMERALD_RERA_NUMBER = "PRM/KA/RERA/1270/305/PR/100426/008580";
 
 /** Ryan Emerald Valley assets live in public/emerald/ (web-sized copies in public/emerald/web/). */
 const emeraldAsset = (file: string) => `${import.meta.env.BASE_URL}emerald/${encodeURI(file)}`;
@@ -191,14 +188,14 @@ export const projects: Project[] = [
     name: "Ryan Emerald Valley",
     category: "Residential Plot",
     projectType: "Residential Plot",
-    location: "Sathanur, Karnataka 562126",
+    location: "Sathanur, Kanakapura",
     status: "Open for EOI",
     summary:
-      "A thoughtfully planned 9.25-acre residential plot development offering 151 premium residential plots in Sathanur, Karnataka.",
+      "A thoughtfully planned 9.25-acre residential plot development offering 151 premium residential plots in Sathanur, Kanakapura.",
     description:
       "Ryan Emerald Valley is an exclusive residential plot development presented by Ryan Group and developed by Ryan Buildtech. Spread across 9.25 acres, the development features 151 premium residential plots, offering an opportunity to build a dream home in a thoughtfully planned residential environment.",
     secondaryDescription:
-      "Located at Sathanur, Karnataka 562126, the project combines comfortable living, planned infrastructure, and investment potential. Every detail is conceived to support a balanced residential community.",
+      "Located at Sathanur, Kanakapura, the project combines comfortable living, planned infrastructure, and investment potential. Every detail is conceived to support a balanced residential community.",
     heroImage: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (1).jpeg"),
     cardImage: {
       src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (1).jpeg"),
@@ -333,13 +330,13 @@ export const projects: Project[] = [
       ["Presented By", "Ryan Group"],
       ["Developed By", "Ryan Buildtech"],
       ["Project Type", "Residential Plot"],
-      ["Location", "Sathanur, Karnataka 562126"],
+      ["Location", "Sathanur, Kanakapura"],
       ["Total Area", "9.25 Acres"],
       ["Total Plots", "151 Premium Residential Plots"],
       ["Plot Dimensions", "30 × 40, 30 × 45, 30 × 50, 40 × 60, Odd Size"],
       ["Launch Price", "From ₹2,850 per sq. ft."],
       ["Approvals", "BMRDA & RERA Approved"],
-      ["RERA Registration No.", EMERALD_RERA_NUMBER || "Awaiting confirmation"],
+      ["RERA Registration No.", EMERALD_RERA_NUMBER],
       ["Current Status", "Open for EOI"],
     ],
     features: [
@@ -354,8 +351,8 @@ export const projects: Project[] = [
       { icon: "security", title: "24/7 Security", description: "Round-the-clock security for residents." },
     ],
     carouselImage: {
-      src: emeraldAsset("IMG_0549.PNG"),
-      alt: "Ryan Emerald Valley project title artwork",
+      src: emeraldAsset("WhatsApp Image 2026-12-03 at 7.12.49 AM (2).jpeg"),
+      alt: "Aerial photograph of Ryan Emerald Valley showing the plotted development",
     },
     isVerified: true,
     badge: "EOI Open",
@@ -382,13 +379,20 @@ export const projects: Project[] = [
       approvals: ["BMRDA Approved", "RERA Approved"],
     },
     address: {
-      lines: ["Ryan Emerald Valley", "Sathanur, Karnataka 562126"],
+      lines: ["Ryan Emerald Valley", "Sathanur, Kanakapura"],
+      connectivity: [
+        "Saketh Mother Teresa School – 2.3 Km",
+        "Govt ITI Doddalahalli – 11.8 Km",
+        "National Highway 948 – 200 meters",
+        "Channapatna Railway Station – 29.6 Km",
+        "Mysore Airport – 85.8 Km",
+      ],
       // Client-provided Google Maps location (authoritative reference for this project only).
       mapsUrl: "https://www.google.com/maps?q=F825+PG+Ryan+emerald+valley,+Sathanur,+Karnataka+562126&ftid=0x3baef900724d272f:0xb3b5498097827c82",
       embedUrl: "https://www.google.com/maps?q=F825+PG+Ryan+emerald+valley,+Sathanur,+Karnataka+562126&output=embed",
     },
     faqs: [
-      { question: "Where is Ryan Emerald Valley located?", answer: "Ryan Emerald Valley is located at Sathanur, Karnataka 562126." },
+      { question: "Where is Ryan Emerald Valley located?", answer: "Ryan Emerald Valley is located at Sathanur, Kanakapura." },
       { question: "Who is developing the project?", answer: "Ryan Emerald Valley is presented by Ryan Group and developed by Ryan Buildtech." },
       { question: "How large is the development?", answer: "The development spans 9.25 acres." },
       { question: "How many residential plots are available in the project?", answer: "The project comprises 151 premium residential plots." },

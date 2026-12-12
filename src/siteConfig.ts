@@ -19,10 +19,10 @@ export const site = {
   email: "sales@ryanventures.in",
 
   /**
-   * Official phone number, supplied as 9902306045. `tel` is digits with the +91 India country code
+   * Official phone number, supplied as 8219999454. `tel` is digits with the +91 India country code
    * for tel: links; `display` is the readable form.
    */
-  phone: { display: "+91 99023 06045", tel: "+919902306045" },
+  phone: { display: "+91 821 9999 454", tel: "+918219999454" },
 
   /** Official office address, one line per entry (footer, Contact page, homepage contact section). */
   address: [

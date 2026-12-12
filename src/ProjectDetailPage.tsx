@@ -727,7 +727,13 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                   </div>
                   <div>
                     <dt>Connectivity</dt>
-                    <dd>Details to be shared by Ryan Group.</dd>
+                    <dd>
+                      {project.address.connectivity ? (
+                        project.address.connectivity.map((location) => <span key={location}>{location}</span>)
+                      ) : (
+                        "Details to be shared by Ryan Group."
+                      )}
+                    </dd>
                   </div>
                 </dl>
                 <div className="pd-location-action reveal">

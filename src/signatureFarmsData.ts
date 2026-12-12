@@ -11,8 +11,8 @@ import type { Project } from "./projectData";
  */
 const asset = (file: string) => `${import.meta.env.BASE_URL}signature/${encodeURI(file)}`;
 
-const LATITUDE = 12.5483665;
-const LONGITUDE = 77.4091922;
+const LATITUDE = 12.548238;
+const LONGITUDE = 77.460387;
 
 export const signatureFarms: Project = {
   slug: "ryan-signature-farms",
@@ -23,9 +23,9 @@ export const signatureFarms: Project = {
   location: "Chakanahalli Village, Kanakapura Taluk",
   status: "EOI Open",
   summary:
-    "An eco-friendly farm-villa plotted development near Chakanahalli, Kanakapura, planned around farm plots, proposed villa homes, plantation and a central clubhouse.",
+    "A farm plotted development near Chakanahalli, Kanakapura, planned around farm plots, proposed villa homes, plantation and a central clubhouse.",
   description:
-    "Ryan Signature Farms is envisioned as an eco-friendly farm-villa plotted development near Chakanahalli, Kanakapura. Presented by Ryan Group and developed by Ryan SVSGM Buildtech, it combines individual farm plots, proposed villa homes, plantation, landscaped open areas and a central clubhouse, intended to create a leisure-oriented community.",
+    "Ryan Signature Farms is envisioned as a farm plotted development near Chakanahalli, Kanakapura. Presented by Ryan Group and developed by Ryan SVSGM Buildtech, it combines individual farm plots, proposed villa homes, plantation, landscaped open areas and a central clubhouse, intended to create a leisure-oriented community.",
   secondaryDescription:
     "The idea is farm living rather than plot ownership alone: a place to own a plot, enjoy a thoughtfully planned villa lifestyle, spend time at the clubhouse and benefit from planned plantation within the development. The layout, villas and facilities shown here are proposed and planned, not completed.",
   heroImage: asset("web/clubhouse-03-day-2400.jpg"),
@@ -100,7 +100,7 @@ export const signatureFarms: Project = {
     ["Status", "EOI Open"],
     ["Registration", "Available"],
     ["Layout Extent", "6.8 Acres"],
-    ["Total Plots", "36 Farm Villa Plots"],
+    ["Total Plots", "Exclusive 36 Farm Plots Only"],
     ["Internal Roads", "40 ft Wide"],
     ["Plot Categories", "Premium, Luxury and Ultra Luxury"],
   ],
@@ -110,12 +110,12 @@ export const signatureFarms: Project = {
   enquiryLabel: "Register Your Interest",
   imageNote:
     "Renders and drawings are our proposed concepts. They are not completed or sanctioned buildings, and the layout plan is a proposed plan.",
-  subtitle: "An Eco-Friendly Farm-Living Community.",
+  subtitle: "A Farm-Living Community.",
   presentedBy: "Ryan Group",
   developedBy: "Ryan SVSGM Buildtech",
   highlights: [
     ["6.8 Acres", "Layout Extent"],
-    ["36", "Farm Villa Plots"],
+    ["Exclusive 36", "Farm Plots Only"],
     ["40 ft", "Wide Internal Roads"],
     ["3", "Plot Categories"],
   ],
@@ -141,7 +141,7 @@ export const signatureFarms: Project = {
     {
       question: "How many plots are there?",
       answer:
-        "The layout has 36 farm villa plots, with a starting plot size of approximately 5,500 sq. ft. Please check current availability with the Ryan Group team.",
+        "The layout is presented as “Exclusive 36 Farm Plots Only”, with a starting plot size of approximately 5,500 sq. ft. Please check current availability with the Ryan Group team.",
     },
     {
       question: "What are the plot categories?",
@@ -176,11 +176,11 @@ export const signatureFarms: Project = {
     {
       question: "How far is the project from the nearest town?",
       answer:
-        "Our approximate estimates are about 5 minutes from Kanakapura Main City, very close to Chakkanahalli town and about 2 minutes from Jawahar Navodaya Vidyalaya School and College. These are estimates, so please verify the routes.",
+        "Our approximate estimates are about 5 minutes from Kanakapura Main City, very close to Chakkanahalli town and about 2 minutes from Jawahar Navodaya Vidyalaya School and College.",
     },
   ],
   farm: {
-    tagline: "An Eco-Friendly Farm-Living Community",
+    tagline: "A Farm-Living Community",
     slogan: "The Signature of Excellence.",
     highlightNotes: [
       "EOI Open",
@@ -226,7 +226,7 @@ export const signatureFarms: Project = {
       },
       note: "Proposed layout plan · Subject to approval and change",
       facts: [
-        ["Farm Plots", "36"],
+        ["Farm Plots Only", "Exclusive 36"],
         ["Starting Size", "Approximately 5,500 sq. ft."],
         ["Internal Roads", "40 ft"],
         ["Layout Extent", "6.8 Acres"],

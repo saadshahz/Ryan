@@ -2,7 +2,6 @@ import type { Project } from "./projectData";
 
 /*
  * Ryan Dollars Layout: project information supplied by Ryan Group and the provided layout drawing.
- * The three plot dimensions are transcribed from the drawing, which states that all dimensions are in metres.
  *
  * MAP PIN: the coordinates below are the ones supplied by the client (from the Google Maps short link) and
  * are IDENTICAL to the Ryan Signature Farms pin. They have not been verified for this site, so change
@@ -41,7 +40,7 @@ export const dollarsLayout: Project = {
     ["Project Type", "Premium Residential Plotted Development"],
     ["Project Status", "Approved & Registered"],
     ["Total Area", "2.35 Acres"],
-    ["Plot Dimensions", "9.14 × 12.19 m, 9.14 × 15.24 m, Odd"],
+    ["Plot Dimensions", "30 × 40, 30 × 50, ODD"],
     ["Location", "Kanakapura Main City, Karnataka"],
     ["Starting Price", "Price Upon Inquiry"],
     ["Approvals", "Approved & Registered"],
@@ -59,7 +58,7 @@ export const dollarsLayout: Project = {
     ["3 Dimensions", "Plot Dimensions"],
     ["Price Upon Inquiry", "Starting Price"],
   ],
-  plotDimensions: ["9.14 × 12.19 m", "9.14 × 15.24 m", "Odd"],
+  plotDimensions: ["30 × 40", "30 × 50", "ODD"],
   address: {
     lines: ["Kanakapura Main City", "Karnataka, India"],
     mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${LATITUDE},${LONGITUDE}`,
@@ -91,7 +90,7 @@ export const dollarsLayout: Project = {
     {
       question: "How many plots are there, and what sizes are they?",
       answer:
-        "The layout includes 57 plots across three dimensions: 9.14 × 12.19 m, 9.14 × 15.24 m and Odd.",
+        "The layout includes 57 plots across three dimensions: 30 × 40, 30 × 50 and ODD.",
     },
     {
       question: "What is the price?",

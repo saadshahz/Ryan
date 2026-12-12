@@ -6,8 +6,7 @@ import FeaturedProjectsCarousel from "./FeaturedProjectsCarousel";
 
 const portfolioImages = {
   hero: fitWidth("https://images.unsplash.com/photo-1758193431355-54df41421657?auto=format&fit=crop&w=2200&q=90"),
-  philosophy:
-    "https://images.unsplash.com/photo-1736774011107-fe132f73ddc1?auto=format&fit=crop&w=1300&q=88",
+  philosophy: `${import.meta.env.BASE_URL}purpose.jpeg`,
   closing:
     fitWidth("https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=2200&q=90"),
 };
@@ -161,7 +160,7 @@ function ProjectsPage() {
             <div className="philosophy-visual reveal">
               <img loading="lazy" decoding="async"
                 src={portfolioImages.philosophy}
-                alt="Monochrome architectural facade detail"
+                alt="Handshake over architectural plans at sunrise"
               />
               <div className="philosophy-corner top" />
               <div className="philosophy-corner bottom" />

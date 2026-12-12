@@ -262,7 +262,7 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
       <section id="plantation" className="section sf-plantation">
         <div className="container sf-plantation-grid">
           <div>
-            <Title eyebrow="PLANTATION & ECO-FRIENDLY LIVING">
+            <Title eyebrow="PLANTATION & FARM LIVING">
               Each Villa Plot <em>Contains</em>
             </Title>
           </div>
@@ -296,7 +296,7 @@ export default function SignatureSections({ project, enquiryHref, enquiryLabel, 
               );
             })}
           </ul>
-          <p className="sf-note centered reveal">All project amenities are proposed and planned, not completed.</p>
+          <p className="sf-note centered reveal">All project amenities are proposed and planned.</p>
         </div>
       </section>
 
