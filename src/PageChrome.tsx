@@ -28,7 +28,7 @@ export const LOGO_SRC = `${import.meta.env.BASE_URL}logo.png`;
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Ryan Group Home">
-      <img src={LOGO_SRC} alt="Ryan Group" width={2260} height={762} decoding="async" />
+      <img src={LOGO_SRC} alt="Ryan Group" width={2170} height={725} decoding="async" />
     </a>
   );
 }
