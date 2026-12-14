@@ -6,8 +6,7 @@ import type { Project } from "./projectData";
  *  - facilities, villas and the clubhouse are PROPOSED, never presented as built;
  *  - no prices, plot sizes per category, approvals, RERA/BMRDA claims or bank partnerships are stated;
  *  - project facts below (extent, plot count, roads, function hall, amenities) are as confirmed by Ryan Group.
- * Assets live in public/signature/ (web-sized copies in public/signature/web/); the untouched originals
- * are in public/signatur/.
+ * Assets live in public/signature/ (web-sized copies in public/signature/web/).
  */
 const asset = (file: string) => `${import.meta.env.BASE_URL}signature/${encodeURI(file)}`;
 
