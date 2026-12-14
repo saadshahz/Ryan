@@ -98,7 +98,7 @@
   width: max-content;
   line-height: 0;
 }
-/* Official logo: keep the complete wordmark visible at its 1953:553 aspect ratio. */
+/* Official logo: keep the complete wordmark visible at its 2260:762 aspect ratio. */
 .logo img {
   display: block;
   width: 180px;
@@ -106,6 +106,14 @@
   transition: width 0.35s;
   max-width: none;
   object-fit: contain;
+}
+.header .logo {
+  height: 68px;
+  max-height: 68px;
+}
+.header .logo img {
+  max-width: 240px;
+  max-height: 68px;
 }
 .footer-brand .logo img {
   width: 240px;

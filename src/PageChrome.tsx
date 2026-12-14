@@ -23,12 +23,12 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 /** Official transparent Ryan Group logo shared by the header and footer. */
-export const LOGO_SRC = `${import.meta.env.BASE_URL}logo.PNG`;
+export const LOGO_SRC = `${import.meta.env.BASE_URL}logo.png`;
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Ryan Group Home">
-      <img src={LOGO_SRC} alt="Ryan Group" width={1953} height={553} decoding="async" />
+      <img src={LOGO_SRC} alt="Ryan Group" width={2260} height={762} decoding="async" />
     </a>
   );
 }
