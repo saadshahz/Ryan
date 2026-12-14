@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { site } from "./siteConfig";
 import { fitWidth } from "./responsiveImage";
 import { PageFooter, PageHeader } from "./PageChrome";
@@ -18,6 +18,47 @@ const constructionImages = {
   closing:
     fitWidth("https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=2200&q=90"),
 };
+
+function CommitmentVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          video.pause();
+          return;
+        }
+
+        video.preload = "metadata";
+        video.play().catch(() => {});
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={`${import.meta.env.BASE_URL}standard.mp4`}
+      poster={constructionImages.quality}
+      muted
+      loop
+      playsInline
+      preload="none"
+      disablePictureInPicture
+      aria-hidden="true"
+      tabIndex={-1}
+      onCanPlay={() => ref.current?.play().catch(() => {})}
+    />
+  );
+}
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -193,7 +234,7 @@ function ConstructionPage() {
           </div>
         </section>
 
-        <section className="section capabilities-section">
+        {/* <section className="section capabilities-section">
           <div className="container">
             <div className="capabilities-heading">
               <Heading eyebrow="WHAT WE DO">
@@ -210,7 +251,7 @@ function ConstructionPage() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         <section className="section construction-process">
           <div className="process-blueprint" />
@@ -330,10 +371,7 @@ function ConstructionPage() {
         <section className="section quality-section">
           <div className="container quality-grid">
             <div className="quality-visual reveal">
-              <img loading="lazy" decoding="async"
-                src={constructionImages.quality}
-                alt="Close architectural detail showing concrete material craftsmanship"
-              />
+              <CommitmentVideo />
               <div className="quality-stamp">
                 <span>BUILT</span>
                 <strong>with</strong>
