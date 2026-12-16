@@ -33,10 +33,10 @@ export const signatureFarms: Project = {
     alt: "Proposed clubhouse concept for Ryan Signature Farms, with a pergola, lawn and pool in daylight",
   },
   carouselImage: {
-    src: asset("IMG_0734.png"),
-    alt: "Ryan Signature Farms logo with clubhouse illustration on a checkerboard background",
+    src: asset("IMG_0776.PNG"),
+    alt: "Aerial concept render of the Ryan Signature Farms plotted development",
   },
-  carouselFit: "contain",
+  carouselFit: "cover",
   galleryImages: [
     {
       src: asset("web/clubhouse-03-day-2400.jpg"),

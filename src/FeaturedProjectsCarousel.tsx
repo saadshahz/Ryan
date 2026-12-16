@@ -90,7 +90,7 @@ function  FeaturedProjectsCarousel({
 
   const mainImage = project.carouselImage ?? project.galleryImages[0] ?? project.cardImage;
   const previewImage = (item: Project) =>
-    item.carouselFit === "contain" ? item.carouselImage ?? item.cardImage : item.cardImage;
+    item.carouselFit ? item.carouselImage ?? item.cardImage : item.cardImage;
 
   const renderPreview = (item: Project, side: "left" | "right") => (
     <button

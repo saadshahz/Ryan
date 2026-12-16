@@ -130,8 +130,8 @@ export type Project = {
   cardImage: ProjectImage;
   /** Main image in the projects carousel. Defaults to the first gallery image. */
   carouselImage?: ProjectImage;
-  /** "contain" for carousel artwork that should remain fully visible. */
-  carouselFit?: "contain";
+  /** Carousel image selection and fit for artwork that differs from the project card image. */
+  carouselFit?: "contain" | "cover";
   galleryImages: ProjectImage[];
   specifications: [label: string, value: string][];
   features: ProjectFeature[];
